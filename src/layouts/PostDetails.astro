@@ -263,9 +263,16 @@ const tagCounts = new Map(
         line-height: 1.8;
         overflow-wrap: break-word;
       }
+      #article > :global(p:first-of-type) {
+        font-size: 1.3125rem;
+        line-height: 1.7;
+      }
       @media (max-width: 640px) {
         #article {
           font-size: 1.0625rem;
+        }
+        #article > :global(p:first-of-type) {
+          font-size: 1.1875rem;
         }
       }
       /* Headings, code and UI stay in their own families */
