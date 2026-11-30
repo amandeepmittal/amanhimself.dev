@@ -24,6 +24,7 @@
   --color-skin-base: rgb(var(--color-text-base));
   --color-skin-muted: rgb(var(--color-text-muted));
   --color-skin-icon: rgb(var(--color-icon));
+  --color-skin-display: rgb(var(--color-display));
   --color-skin-accent: rgb(var(--color-accent));
   --color-skin-inverted: rgb(var(--color-fill));
   --color-skin-card: rgb(var(--color-card));
@@ -43,6 +44,7 @@
     --color-text-base: 31, 29, 26;
     --color-text-muted: 85, 81, 75;
     --color-icon: 95, 90, 82;
+    --color-display: 234, 88, 12;
     --color-accent: 200, 75, 12;
     --color-accent-on-card: 188, 69, 11;
     --color-card: 244, 241, 235;
@@ -55,6 +57,7 @@
     --color-text-base: 233, 230, 225;
     --color-text-muted: 168, 162, 158;
     --color-icon: 168, 162, 158;
+    --color-display: 251, 146, 60;
     --color-accent: 251, 146, 60;
     --color-accent-on-card: 251, 146, 60;
     --color-card: 38, 36, 34;
@@ -124,7 +127,7 @@
     sm:scale-110;
   }
   .prose {
-    @apply prose-headings:!mb-3 prose-headings:!text-skin-base
+    @apply prose-headings:!mb-3 prose-headings:!text-skin-base prose-h1:!text-skin-display
     prose-p:!text-skin-base
     prose-a:!text-skin-accent prose-a:!decoration-dotted prose-a:decoration-[1.5px] prose-a:underline-offset-[3px]
     hover:prose-a:text-skin-accent prose-blockquote:!border-l-skin-accent/50
