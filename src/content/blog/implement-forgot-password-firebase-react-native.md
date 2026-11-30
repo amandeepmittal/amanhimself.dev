@@ -24,14 +24,6 @@ Let's add another common yet useful and necessary feature in the current app str
 
 After downloading the source code, please navigate inside the project directory and install dependencies by running the command `npm install` or `yarn install`.
 
-## Table of Contents
-
-- Requirements
-- Add Forgot Password Screen
-- Add a method to send a password reset email
-- Create a Form
-- Handle Password Reset
-
 ## Requirements
 
 To follow this tutorial, please make sure you the following libraries are installed on your local development environment and access to the services mentioned below.

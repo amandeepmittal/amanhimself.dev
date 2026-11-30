@@ -24,26 +24,6 @@ The outcome from following this tutorial is going to be a complete React Native 
 
 <img src='https://cdn-images-1.medium.com/max/800/1*FBBSWT3Xztc0G9wAGnz1yA.gif' alt="Finished offline todo list app switching between Todo and Completed items" />
 
-## Table of Contents
-
-- Prerequisites
-- Create an Expo app
-- Exploring AsyncStorage
-- Utilizing AsyncStorage API
-- Adding Navigation
-- Creating a Floating Action Button (FAB)
-- Navigating between Two Screens
-- Customize the Header Component
-- Rendering a list of items using FlatList
-- Reading Data using AsyncStorage API
-- Adding a Todolist Item
-- Deleting a Todolist Item
-- Mark an Item Check or Uncheck on completion
-- Passing Data between different screens using the navigation
-- Display each todo list item
-- Bonus Section: Adding a Segment
-- Conclusion
-
 ## Prerequisites
 
 To follow this tutorial, please make sure you have the following installed on your local development environment and have access to the services mentioned below:

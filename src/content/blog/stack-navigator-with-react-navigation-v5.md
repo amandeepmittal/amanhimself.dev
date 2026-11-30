@@ -19,22 +19,6 @@ The major highlight from these new changes in the component based configuration.
 
 If you’d like to receive **more React Native tutorials** in your inbox, you can sign up for my newsletter **[here](https://amanhimself.substack.com/)**.
 
-## Table of contents
-
-- Install dependencies
-- Create mock screens
-- Create a basic stack navigator
-- Specifying options for each screen in Stack Navigator
-- Navigating between two screens
-- Enabling gestures in react-navigation
-- Passing data between routes
-- How to use params in the screen's title
-- Using common screenOptions to modify header styles
-- Making the back button title invisible on iOS
-- Understanding header modes and changing it in an Android app
-- Directly navigating from the third screen to the top of the stack screen navigator
-- Conclusion
-
 ## Requirements
 
 Requirements for this tutorial is simple. Have the following installed on your local dev environment.

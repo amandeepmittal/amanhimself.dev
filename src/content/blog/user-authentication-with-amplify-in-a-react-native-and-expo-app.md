@@ -34,16 +34,6 @@ Enough with the introduction, let us start. However, if this is your first time 
 
 It will walk you through from basics such as [What is Amplify?](https://heartbeat.fritz.ai/building-a-react-native-mobile-app-with-aws-amplify-and-expo-fcab6ee0555e#a083), [How to create a new AWS IAM user](https://heartbeat.fritz.ai/building-a-react-native-mobile-app-with-aws-amplify-and-expo-fcab6ee0555e#b8c6), and [creating a GraphQL API](https://heartbeat.fritz.ai/building-a-react-native-mobile-app-with-aws-amplify-and-expo-fcab6ee0555e#cfaa) and so on.
 
-### Table of Contents
-
-- Requirements
-- Creating a new React Native App
-- Create a new AWS IAM user
-- Initializing & Integrating Amplify SDK
-- Enable Amplify Auth Resource
-- `withAuthenticator`: Adding a High Order Component
-- Testing the default Amplify auth flow
-
 ## Requirements
 
 Here is a complete list of plugins, packages, and services you’re going to need in order to gain something from this tutorial:

@@ -120,6 +120,16 @@ const publishedDates = recentPosts.map(
       <AppList apps={APPS} />
     </section>
 
+    <section id="for-agents">
+      <h2>For Agents</h2>
+      <p>
+        Every post is available as markdown. Start at <a
+          href="/llms.txt"
+          class="dotted-link">/llms.txt</a
+        >, or add <code>.md</code> to any post URL.
+      </p>
+    </section>
+
     <section id="activity">
       <h2>Posts in {year}</h2>
       <Heatmap dates={publishedDates} year={year} />
@@ -149,7 +159,7 @@ const publishedDates = recentPosts.map(
       }
     }
     #hero h1 {
-      @apply m-0 font-bold;
+      @apply m-0 font-bold text-skin-display;
       font-size: clamp(1.625rem, 1rem + 2.5vw, 2.25rem);
       line-height: 1.15;
     }
@@ -209,8 +219,15 @@ const publishedDates = recentPosts.map(
     }
     #recent-posts,
     #projects,
+    #for-agents,
     #activity {
       @apply pb-8 pt-14;
+    }
+    #for-agents p {
+      @apply mt-6;
+    }
+    #for-agents code {
+      @apply rounded bg-skin-card px-1 text-sm;
     }
     #support {
       @apply pb-8 pt-10;
@@ -220,11 +237,12 @@ const publishedDates = recentPosts.map(
     }
     #recent-posts h2,
     #projects h2,
+    #for-agents h2,
     #activity h2 {
       @apply text-2xl font-semibold tracking-tight;
     }
     .section-link {
-      @apply text-xs text-skin-base opacity-75 transition-opacity hover:underline hover:opacity-100;
+      @apply text-xs text-skin-muted transition-colors hover:text-skin-base hover:underline;
     }
   </style>
 </Layout>

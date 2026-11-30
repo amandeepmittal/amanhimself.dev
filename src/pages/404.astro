@@ -108,11 +108,12 @@ const recentPosts = getBlogListPosts(await getCollection('blog')).slice(
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(var(--color-text-base), 0.75);
+    color: rgb(var(--color-text-muted));
   }
 
   h1 {
     margin: 0.25rem 0 0.75rem;
+    color: rgb(var(--color-display));
     font-size: clamp(1.875rem, 1.25rem + 2vw, 2.25rem);
     font-weight: 700;
     line-height: 1.15;
@@ -126,7 +127,7 @@ const recentPosts = getBlogListPosts(await getCollection('blog')).slice(
   .missing-path {
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    color: rgba(var(--color-text-base), 0.75);
+    color: rgb(var(--color-text-muted));
   }
 
   .missing-path code {

@@ -17,20 +17,6 @@ Google's Vision API is a machine learning tool that classifies details from an i
 
 <img src='https://cdn-images-1.medium.com/max/800/1*Hg6nlnaROCavW5_YLygtEA.gif' alt="Not Hotdog clone classifying a photo on an Android device" />
 
-## Table of Contents
-
-- Prerequisites
-- Setup Firebase Project
-- Integrate Firebase SDK with React Native app
-- Generate a Google Vision API Key
-- Setting Permissions for Camera & Camera Roll
-- Create a Header component
-- Adding an Overlay Spinner
-- Access Camera and Camera Roll
-- Add functionality to determine a Hot dog
-- Display final results
-- Conclusion
-
 ## Prerequisites
 
 To follow this tutorial, please make sure you have the following installed on your local development environment and have access to the services mentioned below:

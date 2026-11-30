@@ -17,7 +17,7 @@ export default function Datetime({ pubDatetime, modDatetime }: DatetimesProps) {
   const isUpdated = Boolean(modDatetime && modDatetime > pubDatetime);
 
   return (
-    <span className="whitespace-nowrap font-mono text-xs tabular-nums text-skin-base opacity-75">
+    <span className="whitespace-nowrap font-mono text-xs tabular-nums text-skin-muted">
       {isUpdated ? (
         <span className="mr-1">Updated:</span>
       ) : (

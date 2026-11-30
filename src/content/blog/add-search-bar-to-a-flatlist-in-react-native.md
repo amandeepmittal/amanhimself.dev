@@ -19,18 +19,6 @@ The final result you are going to achieve at the end of this tutorial is shown b
 
 ![Search bar filtering the FlatList of user names as you type](https://i.imgur.com/a5FpiUm.gif)
 
-## Table of contents
-
-- Getting started
-- What is FlatList?
-- Basic usage of a FlatList component
-- Fetching data from Remote API in a FlatList
-- Adding a custom Separator to FlatList component
-- Adding a Search bar
-- Run the app
-- Add clear button to input text field
-- Conclusion
-
 ## Getting started
 
 For the demo we are going to create in this tutorial, I am going to use [Expo](https://expo.io/). You are free to choose and use anything between an Expo CLI or a `react-native-cli`.

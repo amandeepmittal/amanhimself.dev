@@ -13,16 +13,6 @@ Not every app require global customers but if you have plans to have, you would 
 
 In this tutorial, let us build a small demo that uses `react-native-localize` along with a popular internationalization library [`i18n-js`](https://github.com/fnando/i18n-js). The app will display some mock locales based on the device's language and region settings.
 
-## Table of contents
-
-- Requirements
-- Installing react-native-localize
-- Add locales
-- Add i18n Functionality
-- Completing the App component
-- Run the app
-- Conclusion
-
 ## Requirements
 
 - Node.js >= `10.x.x` version installed

@@ -17,15 +17,6 @@ In this tutorial, you are going to learn how to create a simple WebView componen
 
 You can find the complete code for this tutorial at this [Github repo](https://github.com/amandeepmittal/react-native-examples/tree/master/rnWebViewCustomNav).
 
-## Table of Contents
-
-- Requirements
-- Installing WebView package
-- Implement a simple WebView
-- Add a loading spinner
-- Handle navigation when using WebViews
-- Conclusion
-
 ## Requirements
 
 - Nodejs version `<= 10.x.x` installed

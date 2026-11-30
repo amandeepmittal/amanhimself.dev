@@ -21,16 +21,6 @@ In this tutorial, you are going to take dive deep in creating a custom modal and
 
 <img src='https://miro.medium.com/max/367/1*F9LUoINWB7uRjTYX5FCDdg.gif' alt="Animated custom modal sliding up over a shrinking home screen" />
 
-### Table of Contents
-
-- Prerequisites
-- Setup up Screens
-- Setting up Redux
-- Creating an animated Custom Modal
-- Integrating Custom Modal to HomeScreen
-- Animating HomeScreen
-- Conclusion
-
 ## Prerequisites
 
 Here is a complete list of plugins, packages, and tools that you’re going to need in order to follow along.
