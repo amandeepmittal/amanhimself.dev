@@ -2,6 +2,7 @@
 import { SITE } from '@config';
 import Hr from './Hr.astro';
 import LinkButton from './LinkButton.astro';
+import ThemeCord from './ThemeCord.astro';
 
 export interface Props {
   activeNav?: 'blog' | 'about' | 'search' | 'now' | 'projects' | 'slashes';
@@ -92,7 +93,7 @@ const { activeNav } = Astro.props;
               <kbd
                 class="hidden sm:inline-block ml-2 px-2 py-1 text-xs font-medium text-skin-base bg-skin-card border border-skin-line rounded opacity-60"
               >
-                ⌘ + k
+                ⌘K
               </kbd>
             </LinkButton>
           </li>
@@ -101,6 +102,7 @@ const { activeNav } = Astro.props;
               <li>
                 <button
                   id="theme-btn"
+                  data-theme-toggle
                   class="focus-outline"
                   title="Toggles light & dark"
                   aria-label="Toggle light and dark mode"
@@ -117,6 +119,7 @@ const { activeNav } = Astro.props;
             )
           }
         </ul>
+        {SITE.lightAndDarkMode && <ThemeCord />}
       </nav>
     </div>
   </div>
@@ -129,16 +132,16 @@ const { activeNav } = Astro.props;
     @apply absolute -top-full left-16 z-50 bg-skin-accent px-3 py-2 text-skin-inverted transition-all focus-visible:top-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skin-accent;
   }
   .nav-container {
-    @apply mx-auto flex max-w-5xl flex-col items-center justify-between sm:flex-row;
+    @apply mx-auto flex max-w-3xl flex-col items-center justify-between sm:flex-row;
   }
   .top-nav-wrap {
     @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-8;
   }
   .logo {
-    @apply absolute inline-flex items-center py-1 text-skin-base sm:static;
+    @apply absolute inline-flex items-center py-1 text-skin-accent sm:static;
   }
   .logo-text {
-    @apply font-mono text-base font-medium sm:text-lg;
+    @apply font-mono text-base font-bold sm:text-lg;
   }
   .hamburger-menu {
     @apply self-end p-2 sm:hidden;
@@ -157,7 +160,7 @@ const { activeNav } = Astro.props;
    * we own all three states here and toggle `.is-open` from the script.
    */
   nav ul {
-    @apply mt-4 hidden w-44 grid-cols-2 grid-rows-4 gap-x-2 gap-y-2 sm:ml-0 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0;
+    @apply mt-4 hidden w-44 grid-cols-2 grid-rows-4 gap-x-2 gap-y-2 sm:ml-0 sm:mt-0 sm:flex sm:w-auto sm:gap-x-3 sm:gap-y-0;
   }
   nav ul.is-open {
     @apply grid sm:flex;
@@ -176,7 +179,7 @@ const { activeNav } = Astro.props;
     @apply col-span-1;
   }
   nav a.active {
-    @apply underline decoration-wavy decoration-2 underline-offset-4;
+    @apply text-skin-accent;
   }
   nav a.active svg {
     @apply fill-skin-accent;
@@ -198,6 +201,21 @@ const { activeNav } = Astro.props;
   }
   #theme-btn svg {
     @apply scale-125 hover:rotate-12 sm:scale-100;
+  }
+  @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    nav ul li:has(#theme-btn) {
+      display: none;
+    }
+  }
+  @media (max-width: 1023px) {
+    nav kbd {
+      display: none;
+    }
+  }
+  @media (min-width: 768px) {
+    nav ul li a {
+      white-space: nowrap;
+    }
   }
 
   .menu-icon line {

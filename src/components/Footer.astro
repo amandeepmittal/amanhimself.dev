@@ -1,88 +1,105 @@
 ---
-import Hr from './Hr.astro';
 import Socials from './Socials.astro';
 import { SITE } from '@config';
-
-const currentYear = new Date().getFullYear();
 
 export interface Props {
   noMarginTop?: boolean;
 }
 
 const { noMarginTop = false } = Astro.props;
+const currentYear = new Date().getFullYear();
 const siteUrl = encodeURIComponent(SITE.website);
-// Static.Quest expects the host value exactly as registered (see their config).
 const staticQuestHost = encodeURIComponent('amanhimself.dev/');
+
+const WEBRINGS = [
+  {
+    name: 'Tech writing blog webring',
+    home: 'https://caseyrfsmith.github.io/webring/',
+    previous: `https://caseyrfsmith.github.io/webring/navigate.html?action=prev&site=${siteUrl}`,
+    next: `https://caseyrfsmith.github.io/webring/navigate.html?action=next&site=${siteUrl}`
+  },
+  {
+    name: 'Static.Quest webring',
+    home: 'https://static.quest',
+    previous: `https://static.quest/previous/?host=${staticQuestHost}`,
+    next: `https://static.quest/next/?host=${staticQuestHost}`
+  }
+];
 ---
 
-<footer class={`${noMarginTop ? '' : 'mt-auto'}`}>
-  <Hr noPadding />
-
-  <div class="footer-wrapper">
+<footer class:list={['site-footer', { 'mt-auto': !noMarginTop }]}>
+  <div class="footer-row">
+    <p class="copyright">
+      Copyright © 2019 to {currentYear} Aman Mittal · Licensed under
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/"
+        >CC BY-NC-ND 4.0</a
+      >
+    </p>
     <Socials centered />
-    <div class="copyright-wrapper opacity-80 text-sm">
-      <div>
-        <span>Copyright &#169; 2019 - {currentYear} Aman Mittal</span>
-        <span class="separator">&nbsp;|&nbsp;</span>
-        <span
-          >Licensed under <a
-            href="https://creativecommons.org/licenses/by-nc-nd/4.0/"
-            target="_blank"
-            class="text-decoration-line: underline">CC BY-NC-ND 4.0</a
-          >.</span
-        >
-      </div>
-    </div>
   </div>
+  <nav class="webrings" aria-label="Webrings">
+    {
+      WEBRINGS.map(ring => (
+        <span class="webring">
+          <a
+            href={ring.previous}
+            aria-label={`Previous site in the ${ring.name}`}
+          >
+            ←
+          </a>
+          <a href={ring.home}>{ring.name}</a>
+          <a href={ring.next} aria-label={`Next site in the ${ring.name}`}>
+            →
+          </a>
+        </span>
+      ))
+    }
+  </nav>
 </footer>
 
-<div class="webring-small" aria-label="Webrings">
-  <a
-    class="webring-arrow"
-    href={`https://caseyrfsmith.github.io/webring/navigate.html?action=prev&site=${siteUrl}`}
-    >&#8592;</a
-  >
-  <a class="webring-title" href="https://caseyrfsmith.github.io/webring/"
-    >Tech writing blog webring</a
-  >
-  <a
-    class="webring-arrow"
-    href={`https://caseyrfsmith.github.io/webring/navigate.html?action=next&site=${siteUrl}`}
-    >&#8594;</a
-  >
-  <span> | </span>
-  <a
-    class="webring-arrow"
-    href={`https://static.quest/previous/?host=${staticQuestHost}`}>&#8592;</a
-  >
-  <a class="webring-title" href="https://static.quest">Static.Quest webring</a>
-  <a
-    class="webring-arrow"
-    href={`https://static.quest/next/?host=${staticQuestHost}`}>&#8594;</a
-  >
-</div>
-
 <style>
-  @reference "../styles/base.css";
-  footer {
-    @apply w-full;
+  .site-footer {
+    width: 100%;
+    padding-block: 2.5rem 2rem;
   }
-  .footer-wrapper {
-    @apply flex flex-col items-center justify-between py-6 sm:flex-row-reverse sm:py-4;
+
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed rgb(var(--color-border));
   }
-  .copyright-wrapper {
-    @apply my-2 flex flex-col items-center whitespace-nowrap sm:flex-row;
+
+  .copyright {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: rgba(var(--color-text-base), 0.8);
   }
-  .separator {
-    @apply hidden sm:inline;
+
+  .webrings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
   }
-  .webring-small {
-    @apply mt-3 mb-8 flex items-center justify-center gap-3 text-xs font-normal tracking-tight text-skin-base opacity-60;
+
+  .webring {
+    display: inline-flex;
+    gap: 0.5rem;
   }
-  .webring-title {
-    @apply underline decoration-1 underline-offset-4;
-  }
-  .webring-arrow {
-    @apply text-base no-underline;
+
+  .copyright a,
+  .webrings a {
+    color: rgb(var(--color-accent));
+    text-decoration: underline dotted 1.5px;
+    text-underline-offset: 3px;
   }
 </style>
