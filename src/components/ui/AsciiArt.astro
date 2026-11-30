@@ -1,0 +1,52 @@
+---
+interface Props {
+  art: string;
+  caption?: string;
+}
+
+const { art, caption } = Astro.props;
+const columns = Math.max(...art.split('\n').map(line => line.length));
+---
+
+<figure class="ascii-art" style={`--columns: ${columns}`}>
+  <pre aria-hidden="true">{art}</pre>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .ascii-art {
+    --mono-advance: 0.632;
+    --ascii-bg: #1f1d1a;
+    --ascii-fg: #f4f1eb;
+    width: 100%;
+    margin: 0;
+    container-type: inline-size;
+  }
+
+  :global(html[data-theme='dark']) .ascii-art {
+    --ascii-bg: #262422;
+    --ascii-fg: #e9e6e1;
+  }
+
+  pre {
+    margin: 0 !important;
+    padding: 0.75rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--ascii-bg);
+    color: var(--ascii-fg);
+    font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+    font-size: calc((100cqw - 1.5rem) / var(--columns) / var(--mono-advance));
+    line-height: 1.2;
+    white-space: pre;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-style: italic;
+    text-align: center;
+    color: rgba(var(--color-text-base), 0.75);
+  }
+</style>
