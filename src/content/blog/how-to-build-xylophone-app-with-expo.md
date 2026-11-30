@@ -15,8 +15,6 @@ That being said, let us dive into one of the Expo's API. In this tutorial, you a
 
 <img src='https://miro.medium.com/max/350/1*YE5sb3gX_ValSM48QGT1eQ.png' alt="Finished toy xylophone app running in the simulator" />
 
-**Table of Contents**
-
 ## Requirements
 
 To follow this tutorial, please make sure you have the following installed on your local development environment and have access to the services mentioned below:

@@ -25,20 +25,6 @@ React Hooks are available since the release version `16.8.x`. In this tutorial, 
 
 Previously, a class component allowed you to have a local state. Using React Hooks, there is no requirement to refactor a class component React Native into a functional component only because you want to introduce local state or lifecycle methods in that component. However, they do not work with classes. React provides a few built-in Hooks such as useState and useEffect. You can also create your Hooks to re-use to manage state between different components.
 
-## Table of contents
-
-- Getting Started
-- The entry point of a React Native app
-- Setting up a stack navigation
-- Adding the second screen to the stack navigator
-- Adding a Floating Button component
-- Adding a custom header component
-- Implementing Hooks
-- Adding a FlatList component to render notes
-- Using Navigation parameters to update the state
-- Running the app
-- Conclusion
-
 ## Getting started
 
 To quickly create a React Native app, let us use a tool called [Expo](https://expo.io/). It is a managed development toolset that provides a client to preview and make changes to React Native apps using JavaScript. You do not need tools such as Xcode or Android Studio to get started.

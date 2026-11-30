@@ -27,14 +27,6 @@ npm install
 yarn install
 ```
 
-## Table of Contents
-
-- Requirements
-- Adding Confirm Password Field to Signup Screen
-- Handling a CheckBox with Formik and Yup
-- Bonus: Hide/Show Password fields
-- Conclusion
-
 ## Requirements
 
 To follow this tutorial, please make sure you following installed on your local development environment and access to the services mentioned below.

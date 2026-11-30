@@ -24,22 +24,6 @@ Make sure you download the source code in order to follow this post closely and 
 
 You are going to continue to build on them. For complete detail on how I set up this authentication flow, please follow the previous post [How Authentication Flow works in React Native apps using React Navigation 4.x](https://heartbeat.fritz.ai/how-authentication-flow-works-in-react-native-apps-using-react-navigation-4-x-a30bb4d9e5d6).
 
-## Table of Contents
-
-- Requirements
-- Installing the libraries
-- Creating reusable components
-- Create a login form
-- Add Formik to the login form
-- Handle form submission
-- Validate form with yup
-- Refactor error message
-- Disable Button when form is not valid
-- Show errors only if touch for specified field
-- Show a loading indicator on Login button while submitting
-- A challenge for you 💪
-- Conclusion
-
 ## Requirements
 
 If you are going to code along, make sure you have already installed the following:

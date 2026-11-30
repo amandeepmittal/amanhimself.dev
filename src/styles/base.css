@@ -171,18 +171,6 @@
   .prose h3 {
     @apply my-3;
   }
-  .prose h2#table-of-contents {
-    @apply mb-2;
-  }
-  .prose details {
-    @apply inline-block cursor-pointer select-none text-skin-base;
-  }
-  .prose summary {
-    @apply focus-outline;
-  }
-  .prose h2#table-of-contents + p {
-    @apply hidden;
-  }
 
   /* ===== external links get a quiet "leaves the site" cue ===== */
   .prose a[href^='http']:not([href*='amanhimself.dev']):not(:has(img))::after {

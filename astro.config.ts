@@ -4,8 +4,6 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
-import remarkToc from 'remark-toc';
-import remarkCollapse from 'remark-collapse';
 import sitemap from '@astrojs/sitemap';
 import { SITE } from './src/config';
 import { remarkReadingTime } from './src/utils/remark-reading-time';
@@ -38,16 +36,7 @@ export default defineConfig({
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [
-        remarkToc,
-        remarkReadingTime,
-        [
-          remarkCollapse,
-          {
-            test: 'Table of contents'
-          }
-        ]
-      ]
+      remarkPlugins: [remarkReadingTime]
     }),
     shikiConfig: {
       themes: {

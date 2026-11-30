@@ -17,16 +17,6 @@ React Navigation library is common among React Native developers. It is built wi
 
 It is up to the developer now, on how to make the best use of navigation between different screens in a React Native app. There are more than one navigation patterns available. If you are starting in the React Native ecosystem, this post will guide you through to use different the patterns of navigation such as Stack and Switch navigation using `react-navigation` library's latest `4.x.x` version.
 
-## Table of Contents
-
-- Requirements
-- Installing navigation library
-- Create app screens
-- Setup navigation
-- Navigating between two screens
-- Managing authentication flow
-- Conclusion
-
 ## Requirements
 
 If you are going to code along, make sure you have already installed the following:

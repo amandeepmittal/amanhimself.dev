@@ -32,19 +32,6 @@ yarn install
 npm install
 ```
 
-## Table of Contents
-
-- Requirements
-- Add Firebase Config & integrate Firebase SDK
-- Enable Firestore
-- Add Context API
-- Signup with Firebase
-- Handle Real-time/Server Errors
-- Login a Firebase user
-- Add a signout button
-- Check user auth state for automatic login
-- Conclusion
-
 ## Requirements
 
 To follow this tutorial, please make sure you following installed on your local development environment and access to the services mentioned below.

@@ -19,16 +19,6 @@ The possible scenarios of nesting navigators are:
 
 In this tutorial, let us examine one of the above scenarios by nesting Tab inside a stack navigator. Whether you are following from the previous tutorial on building a stack navigator using a component-based configuration with the latest version of the react-navigation library, or not, here is the source code of the Expo demo app that is going to be leveraged. This demo app, already has a stack navigator running. You can download the source code from the Github rep [here](https://github.com/amandeepmittal/react-native-examples/tree/master/reactnav5-stack-navigator).
 
-## Table of contents
-
-- Install dependencies
-- Create a mock screen
-- Create a tab navigator
-- Adding icon and changing active tint color
-- Passing `screenOptions` in a Tab Navigator
-- Updating the header title for the nested child navigator
-- Conclusion
-
 ## Requirements
 
 Requirements for this tutorial is simple. Have the following installed on your local dev environment.
