@@ -51,7 +51,7 @@ export default function Card({ href, frontmatter, secHeading = true }: Props) {
       >
         <time
           dateTime={isoDate}
-          className="whitespace-nowrap font-mono text-xs tabular-nums text-skin-base opacity-75"
+          className="whitespace-nowrap font-mono text-xs tabular-nums text-skin-muted"
         >
           {formattedDate}
         </time>
@@ -62,7 +62,7 @@ export default function Card({ href, frontmatter, secHeading = true }: Props) {
             <h3 {...headerProps}>{title}</h3>
           )}
           {externalUrl && (
-            <span className="whitespace-nowrap rounded bg-skin-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-skin-base opacity-60">
+            <span className="whitespace-nowrap rounded bg-skin-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-skin-muted">
               {externalSource}
               <span aria-hidden="true"> ↗</span>
             </span>

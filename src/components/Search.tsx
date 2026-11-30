@@ -106,7 +106,7 @@ export default function SearchBar({ searchList }: Props) {
           ref={inputRef}
         />
         <span className="absolute inset-y-0 right-0 flex items-center pr-3">
-          <kbd className="hidden sm:inline-block px-2 py-1 text-xs font-medium text-skin-base bg-skin-card border border-skin-line rounded opacity-60">
+          <kbd className="hidden sm:inline-block px-2 py-1 text-xs font-medium text-skin-muted bg-skin-card border border-skin-line rounded">
             ⌘ + k
           </kbd>
         </span>

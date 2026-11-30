@@ -118,7 +118,7 @@ const tagCounts = new Map(
       >
         •
       </span>
-      <p class="font-mono text-xs tabular-nums text-skin-base opacity-75">
+      <p class="font-mono text-xs tabular-nums text-skin-muted">
         {readingTime}
       </p>
       {
@@ -130,7 +130,7 @@ const tagCounts = new Map(
             >
               •
             </span>
-            <p class="font-mono text-xs tabular-nums text-skin-base opacity-75">
+            <p class="font-mono text-xs tabular-nums text-skin-muted">
               {wordCount.toLocaleString('en-US')} words
             </p>
           </>
@@ -310,16 +310,15 @@ const tagCounts = new Map(
         display: none;
       }
       .toc-rail-title {
-        @apply mb-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-skin-base opacity-75;
+        @apply mb-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-skin-muted;
       }
       #toc-rail ul {
         @apply m-0 list-none space-y-2 p-0;
       }
       #toc-rail a {
-        @apply block text-skin-base no-underline transition-colors;
+        @apply block text-skin-muted no-underline transition-colors;
         font-size: 0.78rem;
         line-height: 1.35;
-        opacity: 0.75;
         border-left: 2px solid transparent;
         padding-left: 0.75rem;
       }
@@ -357,7 +356,7 @@ const tagCounts = new Map(
         @apply mt-10;
       }
       .post-nav-label {
-        @apply font-mono text-xs font-bold uppercase tracking-widest text-skin-base opacity-75;
+        @apply font-mono text-xs font-bold uppercase tracking-widest text-skin-muted;
       }
       .post-nav-title {
         @apply mt-1 text-base text-skin-base;
@@ -390,7 +389,7 @@ const tagCounts = new Map(
         font-family: var(--font-mono);
         font-size: 0.8125rem;
         line-height: 1.5;
-        color: rgba(var(--color-text-base), 0.8);
+        color: rgb(var(--color-text-muted));
       }
       #article :global(.code-title) {
         min-width: 0;
