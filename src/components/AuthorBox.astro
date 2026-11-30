@@ -1,0 +1,52 @@
+---
+import { SOCIALS } from '@config';
+import Card from './ui/Card.astro';
+import LinkRow from './ui/LinkRow.astro';
+
+const email = SOCIALS.find(social => social.name === 'Mail')?.href ?? '';
+
+const LINKS = [
+  { label: 'Email me', href: email },
+  { label: 'About me', href: '/about/' },
+  { label: "What I'm doing now", href: '/now/' }
+];
+---
+
+<Card as="aside" filled aria-labelledby="author-name">
+  <p class="label">Written by</p>
+  <p class="author-name" id="author-name">Aman Mittal</p>
+  <p class="bio">
+    Thanks for reading. I'm a documentation engineer at Expo and have been
+    writing about programming since 2017. This blog is my logbook of what I
+    learn while building apps and writing docs. If a post helped you, or
+    something in it is out of date, I'd like to hear about it.
+  </p>
+  <LinkRow links={LINKS} />
+</Card>
+
+<style>
+  .label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(var(--color-text-base), 0.75);
+  }
+
+  .author-name {
+    margin: 0.125rem 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .bio {
+    margin: 0 0 0.875rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+</style>

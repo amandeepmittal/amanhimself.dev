@@ -12,8 +12,8 @@ import { slugifyStr } from '@utils/slugify';
 import ShareLinks from '@components/ShareLinks.astro';
 import RelatedPosts from '@components/RelatedPosts.astro';
 import { SITE } from '@config';
-import IconCopy from '@assets/icons/IconCopy.svg?raw';
-import IconCheck from '@assets/icons/IconCheck.svg?raw';
+import AuthorBox from '@components/AuthorBox.astro';
+import SupportBox from '@components/SupportBox.astro';
 import getUniqueTags from '@utils/getUniqueTags';
 import { publishedPostFilter } from '@utils/postFilter';
 import { postDescription } from '@utils/postDescription';
@@ -118,7 +118,7 @@ const tagCounts = new Map(
       >
         •
       </span>
-      <p class="font-mono text-xs tabular-nums text-skin-base opacity-50">
+      <p class="font-mono text-xs tabular-nums text-skin-base opacity-75">
         {readingTime}
       </p>
       {
@@ -130,7 +130,7 @@ const tagCounts = new Map(
             >
               •
             </span>
-            <p class="font-mono text-xs tabular-nums text-skin-base opacity-50">
+            <p class="font-mono text-xs tabular-nums text-skin-base opacity-75">
               {wordCount.toLocaleString('en-US')} words
             </p>
           </>
@@ -179,6 +179,9 @@ const tagCounts = new Map(
       <ShareLinks />
       <BackToTopButton />
     </div>
+    <div class="support-box">
+      <SupportBox />
+    </div>
     <hr class="my-6 border-dashed" />
     <!-- Previous/Next Post Buttons -->
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -204,8 +207,8 @@ const tagCounts = new Map(
               <path d="M15 6l-6 6l6 6" />
             </svg>
             <div>
-              <span>Previous Post</span>
-              <div class="text-sm text-skin-accent/85">{prevPost.title}</div>
+              <span class="post-nav-label">Previous Post</span>
+              <div class="post-nav-title">{prevPost.title}</div>
             </div>
           </a>
         )
@@ -217,8 +220,8 @@ const tagCounts = new Map(
             class="flex w-full justify-end gap-1 text-right hover:opacity-75 sm:col-start-2"
           >
             <div>
-              <span>Next Post</span>
-              <div class="text-sm text-skin-accent/85">{nextPost.title}</div>
+              <span class="post-nav-label">Next Post</span>
+              <div class="post-nav-title">{nextPost.title}</div>
             </div>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -240,41 +243,37 @@ const tagCounts = new Map(
       }
     </div>
     <hr class="my-6 border-dashed" />
-    <section class="author-card">
-      <p class="author-name">
-        <a href="/about" class="hover:underline">Aman Mittal</a>
-        <span class="author-role">author</span>
-      </p>
-      <p class="author-bio">
-        I'm a software developer and technical writer. On this blog, I share my
-        learnings about both fields. Recently, I have begun exploring other
-        topics, so don't be surprised if you find something new here.
-      </p>
-      <p class="author-bio">Currently, working on documentation at Expo.</p>
-    </section>
-    <Footer />
+    <AuthorBox />
 
     <style>
       @reference "../styles/base.css";
       main {
-        @apply mx-auto w-full max-w-5xl px-4 pb-12;
+        @apply mx-auto w-full max-w-3xl px-4 pb-12;
       }
       .post-title {
         @apply mt-4 mb-4 text-3xl font-bold tracking-tight text-skin-base sm:text-4xl;
         line-height: 1.15;
         text-wrap: balance;
+        overflow-wrap: break-word;
       }
       /* === Editorial reading experience === */
       #article {
-        font-family: var(--font-mono);
-        font-size: 16px;
-        line-height: 1.7;
+        font-family: var(--font-sans);
+        font-size: 1.1875rem;
+        line-height: 1.8;
+        overflow-wrap: break-word;
+      }
+      @media (max-width: 640px) {
+        #article {
+          font-size: 1.0625rem;
+        }
       }
       /* Headings, code and UI stay in their own families */
       #article :global(:is(h1, h2, h3, h4, h5, h6)) {
         font-family: var(--font-mono);
         letter-spacing: -0.01em;
         text-wrap: balance;
+        overflow-wrap: break-word;
       }
       /* Roomier paragraph rhythm */
       #article :global(p),
@@ -304,7 +303,7 @@ const tagCounts = new Map(
         display: none;
       }
       .toc-rail-title {
-        @apply mb-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-skin-base opacity-50;
+        @apply mb-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-skin-base opacity-75;
       }
       #toc-rail ul {
         @apply m-0 list-none space-y-2 p-0;
@@ -313,7 +312,7 @@ const tagCounts = new Map(
         @apply block text-skin-base no-underline transition-colors;
         font-size: 0.78rem;
         line-height: 1.35;
-        opacity: 0.5;
+        opacity: 0.75;
         border-left: 2px solid transparent;
         padding-left: 0.75rem;
       }
@@ -326,12 +325,12 @@ const tagCounts = new Map(
         opacity: 1;
         border-left-color: rgb(var(--color-accent));
       }
-      @media (min-width: 1536px) {
+      @media (min-width: 1280px) {
         .has-rail #toc-rail {
           display: block;
           position: fixed;
           top: 8.5rem;
-          left: max(1.5rem, calc((100vw - 1024px) / 2 - 13rem));
+          left: max(1.5rem, calc((100vw - 768px) / 2 - 13rem));
           width: 11rem;
           max-height: calc(100vh - 11rem);
           overflow-y: auto;
@@ -347,21 +346,81 @@ const tagCounts = new Map(
       .post-support {
         @apply mt-10 flex flex-col items-center gap-4 text-center;
       }
-      .author-card {
-        @apply mt-8 rounded-md border border-skin-line bg-skin-card/40 p-4;
+      .support-box {
+        @apply mt-10;
       }
-      .author-name {
-        @apply text-sm font-semibold text-skin-base;
+      .post-nav-label {
+        @apply font-mono text-xs font-bold uppercase tracking-widest text-skin-base opacity-75;
       }
-      .author-role {
-        @apply ml-1 font-normal text-skin-base opacity-50;
+      .post-nav-title {
+        @apply mt-1 text-base text-skin-base;
+        line-height: 1.5;
       }
-      .author-bio {
-        @apply mt-2 text-sm text-skin-base opacity-70;
+      #article :global(img) {
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        max-height: 36rem;
+      }
+      #article :global(table) {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      #article :global(.code-block) {
+        margin: 1.5em 0;
+      }
+      #article :global(.code-header) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.3125rem 0.5rem 0.3125rem 1rem;
+        border: 1px solid rgb(var(--color-border));
+        border-bottom: 0;
+        border-radius: 0.375rem 0.375rem 0 0;
+        background: rgb(var(--color-card));
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: rgba(var(--color-text-base), 0.8);
+      }
+      #article :global(.code-title) {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #article :global(.code-actions) {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      #article :global(.code-copy) {
+        min-height: 2rem;
+        padding: 0 0.625rem;
+        border: 1px solid rgb(var(--color-border));
+        border-radius: 0.25rem;
+        background: rgb(var(--color-fill));
+        color: rgb(var(--color-text-base));
+        font: inherit;
+        cursor: pointer;
+      }
+      @media (hover: hover) {
+        #article :global(.code-copy:hover) {
+          border-color: rgb(var(--color-accent));
+          color: rgb(var(--color-accent));
+        }
+      }
+      #article :global(.code-block pre) {
+        margin: 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
       }
     </style>
 
-    <script is:inline define:vars={{ IconCopy, IconCheck }}>
+    <script is:inline>
       function createProgressBar() {
         const progressContainer = document.createElement('div');
         progressContainer.className =
@@ -456,169 +515,25 @@ const tagCounts = new Map(
       }
       addHeadingLinks();
 
-      function attachCopyButtons() {
-        let codeBlocks = Array.from(document.querySelectorAll('pre'));
-
-        for (let codeBlock of codeBlocks) {
-          const codeElement = codeBlock.querySelector('code');
-          if (!codeElement) continue;
-
-          const codeText = codeElement.textContent || '';
-          const lines = codeText.split('\n');
-          let filename = null;
-          let filenameLineIndex = -1;
-
-          for (let i = 0; i < Math.min(3, lines.length); i++) {
-            const line = lines[i].trim();
-
-            const patterns = [
-              /^\/\/\s*(.+\.\w+)/, // // filename.js
-              /^\/\*\s*(.+\.\w+)\s*\*\//, // /* filename.css */
-              /^#\s*(.+\.\w+)/, // # filename.py
-              /^<!--\s*(.+\.\w+)\s*-->/ // <!-- filename.html -->
-            ];
-
-            for (const pattern of patterns) {
-              const match = line.match(pattern);
-              if (match) {
-                filename = match[1];
-                filenameLineIndex = i;
-                break;
-              }
-            }
-
-            if (filename) break;
-          }
-
-          if (filename) {
-            const allTextNodes = [];
-            const walker = document.createTreeWalker(
-              codeElement,
-              NodeFilter.SHOW_TEXT,
-              null,
-              false
-            );
-
-            let node;
-            while ((node = walker.nextNode())) {
-              allTextNodes.push(node);
-            }
-
-            let currentLineIndex = 0;
-            let currentLineText = '';
-
-            for (const textNode of allTextNodes) {
-              const text = textNode.textContent;
-              const newlineCount = (text.match(/\n/g) || []).length;
-
-              if (currentLineIndex === filenameLineIndex) {
-                let parent = textNode.parentElement;
-                while (parent && parent !== codeElement) {
-                  if (parent.tagName === 'SPAN') {
-                    parent.style.display = 'none';
-                    break;
-                  }
-                  parent = parent.parentElement;
-                }
-
-                if (parent === codeElement) {
-                  const span = document.createElement('span');
-                  span.style.display = 'none';
-                  textNode.parentNode.insertBefore(span, textNode);
-                  span.appendChild(textNode);
-                }
-              }
-
-              currentLineIndex += newlineCount;
-              if (currentLineIndex > filenameLineIndex) break;
-            }
-
-            const header = document.createElement('div');
-            header.className =
-              'code-header flex items-center justify-between bg-skin-card border border-skin-line rounded-t-md px-3 py-2 text-sm';
-            const leftSide = document.createElement('div');
-            leftSide.className = 'flex items-center gap-2';
-            const greenDot = document.createElement('div');
-            greenDot.className = 'w-2 h-2 bg-green-500 rounded-full';
-            const filenameSpan = document.createElement('span');
-            filenameSpan.className = 'font-medium text-skin-base';
-
-            filenameSpan.textContent = filename;
-            leftSide.appendChild(greenDot);
-            leftSide.appendChild(filenameSpan);
-
-            const copyButton = document.createElement('button');
-            copyButton.className =
-              'copy-code p-1 text-skin-base hover:text-skin-accent transition-all duration-200 ease-in-out hover:bg-skin-fill rounded';
-            copyButton.innerHTML = IconCopy;
-            copyButton.querySelector('svg').style.width = '16px';
-            copyButton.querySelector('svg').style.height = '16px';
-            copyButton.setAttribute('aria-label', 'Copy code to clipboard');
-            copyButton.setAttribute('title', 'Copy code to clipboard');
-
-            header.appendChild(leftSide);
-            header.appendChild(copyButton);
-
-            codeBlock.parentNode.insertBefore(header, codeBlock);
-
-            codeBlock.className =
-              (codeBlock.className || '') + ' rounded-t-none mt-0';
-            codeBlock.style.borderTop = 'none';
-            codeBlock.style.marginTop = '0';
-
-            copyButton.addEventListener('click', async () => {
-              const originalCode = lines.join('\n');
-              await navigator.clipboard.writeText(originalCode);
-
-              const originalHTML = copyButton.innerHTML;
-              copyButton.innerHTML = IconCheck;
-              copyButton.querySelector('svg').style.width = '16px';
-              copyButton.querySelector('svg').style.height = '16px';
-
-              setTimeout(() => {
-                copyButton.innerHTML = originalHTML;
-                copyButton.querySelector('svg').style.width = '16px';
-                copyButton.querySelector('svg').style.height = '16px';
-              }, 1200);
-            });
-          } else {
-            let wrapper = document.createElement('div');
-            wrapper.style.position = 'relative';
-            wrapper.className = 'code-block-wrapper';
-
-            let copyButton = document.createElement('button');
-            copyButton.className =
-              'copy-code absolute top-3 right-3 p-2 text-skin-base hover:text-skin-accent transition-all duration-200 ease-in-out hover:bg-skin-card rounded-md opacity-70 hover:opacity-100';
-            copyButton.innerHTML = IconCopy;
-            copyButton.querySelector('svg').style.width = '16px';
-            copyButton.querySelector('svg').style.height = '16px';
-            copyButton.setAttribute('aria-label', 'Copy code to clipboard');
-            copyButton.setAttribute('title', 'Copy code to clipboard');
-
-            codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
-            wrapper.appendChild(codeBlock);
-            wrapper.appendChild(copyButton);
-
-            copyButton.addEventListener('click', async () => {
-              const code = codeBlock.querySelector('code');
-              const text = code?.innerText;
-              await navigator.clipboard.writeText(text ?? '');
-
-              const originalHTML = copyButton.innerHTML;
-              copyButton.innerHTML = IconCheck;
-              copyButton.querySelector('svg').style.width = '16px';
-              copyButton.querySelector('svg').style.height = '16px';
-
-              setTimeout(() => {
-                copyButton.innerHTML = originalHTML;
-                copyButton.querySelector('svg').style.width = '16px';
-                copyButton.querySelector('svg').style.height = '16px';
-              }, 1200);
-            });
-          }
+      const COPY_LABEL = 'Copy';
+      document.addEventListener('click', async event => {
+        const button = event.target.closest?.('.code-copy');
+        if (!button) return;
+        const code = button.closest('.code-block')?.querySelector('pre code');
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? '');
+          button.textContent = 'Copied';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          window.getSelection()?.removeAllRanges();
+          window.getSelection()?.addRange(range);
+          button.textContent = 'Selected';
         }
-      }
-      attachCopyButtons();
+        window.setTimeout(() => (button.textContent = COPY_LABEL), 2000);
+      });
     </script>
   </main>
+  <Footer />
 </Layout>

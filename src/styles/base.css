@@ -255,13 +255,6 @@
   .display-none {
     @apply hidden;
   }
-  .copy-code {
-    @apply cursor-pointer select-none;
-  }
-
-  .copy-code:hover {
-    @apply transform scale-105;
-  }
 
   pre {
     @apply mt-0 mb-4;
@@ -273,46 +266,9 @@
     @apply pt-0;
   }
 
-  /* Code block wrapper styling */
-  .code-block-wrapper {
-    @apply relative;
-  }
-
-  /* Code header styling */
-  .code-header {
-    @apply bg-skin-card border-skin-line/50 text-skin-base;
-    margin-bottom: 0 !important;
-  }
-
-  /* Code blocks with headers should connect seamlessly */
-  .code-header + pre {
-    @apply rounded-t-none mt-0;
-    margin-top: 0 !important;
-    border-top: none;
-  }
-
   /* Hairline around code blocks; color adapts per theme via --color-border */
   pre {
     border: 1px solid rgb(var(--color-border));
     border-radius: 0.375rem;
-  }
-
-  /* Copy button styling */
-  .copy-code {
-    z-index: 10;
-  }
-
-  /* Dark mode support */
-  html[data-theme='dark'] .code-header {
-    @apply bg-skin-card border-skin-line/50 text-skin-base;
-  }
-
-  /* Prose content styling */
-  .prose .code-header {
-    @apply my-0;
-  }
-
-  .prose .code-header + pre {
-    @apply mt-0;
   }
 }

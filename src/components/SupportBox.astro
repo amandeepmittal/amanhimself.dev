@@ -1,0 +1,40 @@
+---
+import Card from './ui/Card.astro';
+
+const SPONSOR_URL = 'https://github.com/sponsors/amandeepmittal';
+---
+
+<Card as="aside" aria-labelledby="support-title">
+  <div class="support">
+    <h2 id="support-title">Enjoying the blog?</h2>
+    <p>
+      If a post saved you some time, you can support the writing through
+      <a href={SPONSOR_URL}>GitHub Sponsors</a>. Thank you for reading.
+    </p>
+  </div>
+</Card>
+
+<style>
+  .support {
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(var(--color-text-base), 0.8);
+  }
+
+  a {
+    color: rgb(var(--color-accent));
+    text-decoration: underline dotted 1.5px;
+    text-underline-offset: 3px;
+  }
+</style>
