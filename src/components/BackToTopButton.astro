@@ -1,143 +1,121 @@
----
-import IconArrowNarrowUp from '@assets/icons/IconArrowNarrowUp.svg';
----
-
-<div
-  id="btt-btn-container"
-  class:list={[
-    'fixed right-4 bottom-8 z-50',
-    'md:sticky md:right-auto md:float-end md:mr-1',
-    'translate-y-14 opacity-0 transition duration-500'
-  ]}
+<button
+  class="back-to-top"
+  type="button"
+  aria-label="Back to top"
+  title="Back to top"
 >
-  <button
-    type="button"
-    data-button="back-to-top"
-    aria-label="Back to top"
-    title="Back to top"
-    class:list={[
-      'group relative bg-skin-accent text-skin-inverted px-2 py-1',
-      'size-14 rounded-full shadow-xl',
-      'transition-colors duration-200',
-      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent/60',
-      'hover:bg-accent/10 hover:shadow-lg',
-      'md:h-8 md:w-fit md:rounded-md md:shadow-none',
-      'md:bg-skin-accent md:bg-clip-padding md:backdrop-blur-lg'
-    ]}
-  >
-    <span
-      id="progress-indicator"
-      aria-hidden="true"
-      class="absolute inset-0 -z-10 block size-14 scale-110 rounded-full bg-transparent transition-[background-image,opacity] duration-300 ease-out md:hidden md:h-8 md:rounded-md"
-    ></span>
-    <span class="flex items-center justify-center md:hidden">
-      <IconArrowNarrowUp
-        class="size-5 transition-transform duration-200 group-hover:-translate-y-1"
-        aria-hidden="true"
-      />
-    </span>
-    <span
-      class="sr-only text-sm group-hover:text-accent md:not-sr-only md:flex md:items-center md:gap-2"
-    >
-      <IconArrowNarrowUp class="inline-block size-4" aria-hidden="true" />
-      Back To Top
-    </span>
-  </button>
-</div>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 5l0 14"></path>
+    <path d="M16 9l-4 -4"></path>
+    <path d="M8 9l4 -4"></path>
+  </svg>
+</button>
 
-<script is:inline data-astro-rerun>
-  /** Scrolls the document to the top when
-   * the "Back to Top" button is clicked. */
-  function backToTop() {
-    const rootElement = document.documentElement;
-    const scrollElement = document.scrollingElement || rootElement;
-    const btnContainer = document.querySelector('#btt-btn-container');
-    const backToTopBtn = document.querySelector("[data-button='back-to-top']");
-    const progressIndicator = document.querySelector('#progress-indicator');
+<script>
+  const SHOW_AFTER = 0.25;
 
-    if (!rootElement || !btnContainer || !backToTopBtn || !progressIndicator)
-      return;
+  const button = document.querySelector<HTMLButtonElement>('.back-to-top');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
+  if (button) {
+    let queued = false;
 
-    // Attach click event handler for back-to-top button
-    backToTopBtn.addEventListener('click', event => {
-      event.preventDefault();
-      const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
-
-      if ('scrollTo' in window) {
-        window.scrollTo({ top: 0, behavior });
-      } else {
-        document.body.scrollTop = 0; // Safari fallback
-        rootElement.scrollTop = 0;
-        scrollElement.scrollTop = 0;
-      }
-    });
-
-    // Handle button visibility according to scroll position
-    let lastVisible = null;
-    function handleScroll() {
-      const scrollTotal =
-        scrollElement.scrollHeight - scrollElement.clientHeight;
-      const scrollTop = scrollElement.scrollTop;
-
-      if (scrollTotal <= 0) {
-        btnContainer.classList.add('opacity-0', 'translate-y-14');
-        btnContainer.classList.remove('opacity-100', 'translate-y-0');
-        progressIndicator.style.removeProperty('background-image');
-        progressIndicator.style.removeProperty('opacity');
-        lastVisible = false;
-        return;
-      }
-
-      const scrollPercent = Math.round((scrollTop / scrollTotal) * 100);
-
-      progressIndicator.style.setProperty(
-        'background-image',
-        `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`
-      );
-      progressIndicator.style.setProperty(
-        'opacity',
-        scrollPercent > 0 ? '1' : '0'
-      );
-
-      const isVisible = scrollTop / scrollTotal > 0.25;
-
-      if (isVisible !== lastVisible) {
-        btnContainer.classList.toggle('opacity-100', isVisible);
-        btnContainer.classList.toggle('translate-y-0', isVisible);
-        btnContainer.classList.toggle('opacity-0', !isVisible);
-        btnContainer.classList.toggle('translate-y-14', !isVisible);
-        lastVisible = isVisible;
-      }
-    }
-
-    let ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        handleScroll();
-        ticking = false;
-      });
-    }
-
-    document.addEventListener('scroll', onScroll, { passive: true });
-    handleScroll();
-
-    const onMotionPreferenceChange = event => {
-      if (!event.matches) return;
-      // Reset to avoid a stuck gradient when motion gets disabled mid-session
-      progressIndicator.style.removeProperty('background-image');
+    const update = () => {
+      queued = false;
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+      button.style.setProperty('--progress', progress.toFixed(3));
+      button.classList.toggle('is-visible', progress > SHOW_AFTER);
     };
 
-    if (typeof prefersReducedMotion.addEventListener === 'function') {
-      prefersReducedMotion.addEventListener('change', onMotionPreferenceChange);
-    } else if (typeof prefersReducedMotion.addListener === 'function') {
-      prefersReducedMotion.addListener(onMotionPreferenceChange);
+    const queueUpdate = () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
+
+    button.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+      document
+        .querySelector<HTMLElement>('header .logo')
+        ?.focus({ preventScroll: true });
+    });
+
+    update();
+  }
+</script>
+
+<style>
+  .back-to-top {
+    --progress: 0;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        closest-side,
+        rgb(var(--color-card)) calc(100% - 2px),
+        transparent calc(100% - 1.5px)
+      ),
+      conic-gradient(
+        rgb(var(--color-accent)) calc(var(--progress) * 1turn),
+        rgb(var(--color-border)) 0
+      );
+    color: rgba(var(--color-text-base), 0.75);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 0.5rem;
+    transition:
+      opacity 200ms,
+      translate 200ms,
+      visibility 0s 200ms;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition:
+      opacity 200ms,
+      translate 200ms;
+  }
+
+  .back-to-top svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: hover) {
+    .back-to-top:hover {
+      color: rgb(var(--color-accent));
     }
   }
-  backToTop();
-</script>
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top {
+      translate: none;
+    }
+  }
+</style>

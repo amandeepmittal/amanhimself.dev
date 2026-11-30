@@ -46,5 +46,11 @@ export const SOCIALS: SocialObjects = [
     href: 'https://bsky.app/profile/aman.bsky.social',
     linkTitle: `${SITE.title} on Bluesky`,
     active: true
+  },
+  {
+    name: 'RSS',
+    href: '/rss.xml',
+    linkTitle: `Subscribe to ${SITE.title} with RSS`,
+    active: true
   }
 ];

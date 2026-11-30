@@ -1,0 +1,163 @@
+<button
+  class="theme-cord"
+  type="button"
+  data-theme-toggle
+  aria-label="Switch theme"
+  title="Pull down to switch theme"
+>
+  <span class="cord-string"></span>
+  <svg class="cord-pull" viewBox="0 0 16 26" aria-hidden="true">
+    <circle class="pull-eye" cx="8" cy="2" r="1.5"></circle>
+    <path class="pull-cap" d="M2 9.5C2 5.6 4.7 3.5 8 3.5s6 2.1 6 6z"></path>
+    <rect class="pull-rim" x="1.25" y="8.75" width="13.5" height="2.25" rx="1.1"
+    ></rect>
+    <path
+      class="pull-body"
+      d="M2.5 11h11c0 6.5-2.5 11.5-5.5 14.5C5 22.5 2.5 17.5 2.5 11z"></path>
+  </svg>
+</button>
+
+<script>
+  const PULL_TO_SWITCH = 32;
+  const MAX_PULL = 56;
+  const KEYBOARD_PULL = 12;
+  const KEYBOARD_PULL_MS = 160;
+
+  const cord = document.querySelector<HTMLButtonElement>('.theme-cord');
+  const switchTheme = () =>
+    document.dispatchEvent(new CustomEvent('theme:toggle'));
+
+  if (cord) {
+    let startY: number | null = null;
+    let pull = 0;
+
+    const setPull = (value: number) => {
+      pull = value;
+      cord.style.setProperty('--pull', `${value}px`);
+      cord.classList.toggle('is-armed', value >= PULL_TO_SWITCH);
+    };
+
+    const release = () => {
+      if (startY === null) return;
+      const switched = pull >= PULL_TO_SWITCH;
+      startY = null;
+      cord.classList.remove('is-dragging');
+      setPull(0);
+      if (switched) switchTheme();
+    };
+
+    cord.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      startY = event.clientY;
+      cord.setPointerCapture(event.pointerId);
+      cord.classList.add('is-dragging');
+    });
+
+    cord.addEventListener('pointermove', event => {
+      if (startY === null) return;
+      setPull(Math.max(0, Math.min(MAX_PULL, event.clientY - startY)));
+    });
+
+    cord.addEventListener('pointerup', release);
+    cord.addEventListener('pointercancel', release);
+    cord.addEventListener('lostpointercapture', release);
+
+    cord.addEventListener('click', event => {
+      if (event.detail !== 0) return;
+      setPull(KEYBOARD_PULL);
+      window.setTimeout(() => {
+        setPull(0);
+        switchTheme();
+      }, KEYBOARD_PULL_MS);
+    });
+  }
+</script>
+
+<style>
+  .theme-cord {
+    --pull: 0px;
+    --nudge: 0px;
+    --spring: 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: none;
+    position: relative;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .theme-cord:hover {
+    --nudge: 3px;
+  }
+
+  .theme-cord.is-dragging {
+    cursor: grabbing;
+  }
+
+  .cord-string {
+    position: absolute;
+    top: -100vh;
+    left: 50%;
+    width: 3px;
+    height: calc(100vh + 2.5rem + var(--pull) + var(--nudge));
+    margin-left: -1.5px;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(var(--color-text-base), 0.6) 0 3px,
+      rgba(var(--color-text-base), 0.25) 3px 5px
+    );
+    transition: height var(--spring);
+  }
+
+  .cord-pull {
+    position: absolute;
+    top: 2.375rem;
+    left: 50%;
+    width: 1rem;
+    height: 1.625rem;
+    margin-left: -0.5rem;
+    overflow: visible;
+    transform: translateY(calc(var(--pull) + var(--nudge)));
+    transition: transform var(--spring);
+  }
+
+  .theme-cord.is-dragging .cord-string,
+  .theme-cord.is-dragging .cord-pull {
+    transition: none;
+  }
+
+  .pull-eye {
+    fill: none;
+    stroke: rgba(var(--color-text-base), 0.6);
+    stroke-width: 1.2;
+  }
+
+  .pull-cap,
+  .pull-rim {
+    fill: rgba(var(--color-text-base), 0.6);
+  }
+
+  .pull-body {
+    fill: #ea580c;
+  }
+
+  :global(html[data-theme='dark']) .pull-body {
+    fill: #fb923c;
+  }
+
+  .theme-cord.is-armed .pull-body {
+    fill: rgb(var(--color-accent));
+  }
+
+  @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .theme-cord {
+      display: block;
+    }
+  }
+</style>
