@@ -7,11 +7,10 @@
   --breakpoint-sm: 640px;
 
   --font-sans:
-    'Helvetica Neue', 'Arial', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
-    'BIZ UDPGothic', 'Meiryo', sans-serif;
+    'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
   --font-mono:
-    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco',
-    'Consolas', 'Liberation Mono', 'Courier New', monospace;
+    'Atkinson Hyperlegible Mono', ui-monospace, 'SFMono-Regular', 'Menlo',
+    monospace;
 }
 
 /*
@@ -36,25 +35,26 @@
 }
 
 @layer base {
-  /* === Minimal: neutral base + refined classic blue accent === */
   :root,
   html[data-theme='light'] {
-    /* === Exact min-theme (light) palette by Miguel Solorio === */
-    --color-fill: 255, 255, 255; /* #ffffff editor.background */
-    --color-text-base: 33, 33, 33; /* #212121 editor.foreground */
-    --color-accent: 0, 0, 0; /* #000000 textLink.foreground */
-    --color-card: 246, 246, 246; /* #f6f6f6 sideBar/panel background */
-    --color-card-muted: 224, 224, 224; /* #e0e0e0 hover/muted surface */
-    --color-border: 208, 208, 208; /* #d0d0d0 focusBorder hairline */
+    --color-fill: 253, 252, 250;
+    --color-text-base: 31, 29, 26;
+    --color-accent: 200, 75, 12;
+    --color-accent-on-card: 188, 69, 11;
+    --color-card: 244, 241, 235;
+    --color-card-muted: 235, 231, 223;
+    --color-border: 228, 224, 216;
+    --color-code-bg: 255, 255, 255;
   }
   html[data-theme='dark'] {
-    /* === min-theme (dark) palette by Miguel Solorio === */
-    --color-fill: 31, 31, 31; /* #1f1f1f editor.background */
-    --color-text-base: 204, 204, 204; /* #cccccc readable min gray */
-    --color-accent: 248, 248, 248; /* #f8f8f8 near-white links/active */
-    --color-card: 38, 38, 38; /* #262626 panel surface */
-    --color-card-muted: 51, 51, 51; /* #333333 button.background */
-    --color-border: 68, 68, 68; /* #444444 focusBorder hairline */
+    --color-fill: 28, 27, 25;
+    --color-text-base: 233, 230, 225;
+    --color-accent: 251, 146, 60;
+    --color-accent-on-card: 251, 146, 60;
+    --color-card: 38, 36, 34;
+    --color-card-muted: 48, 45, 42;
+    --color-border: 58, 55, 51;
+    --color-code-bg: 38, 36, 34;
   }
   /* Cross-fade colors on theme switch. Gated on a class added after first
      paint (so the initial load doesn't flash) and on reduced-motion. */
@@ -81,13 +81,13 @@
   html[data-theme='dark'] pre:has(code),
   html[data-theme='dark'] pre:has(code) span {
     color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
+    background-color: rgb(var(--color-code-bg)) !important;
     font-style: var(--shiki-dark-font-style) !important;
     font-weight: var(--shiki-dark-font-weight) !important;
     text-decoration: var(--shiki-dark-text-decoration) !important;
   }
   body {
-    @apply flex min-h-[100svh] flex-col bg-skin-fill font-mono text-skin-base
+    @apply flex min-h-[100svh] flex-col bg-skin-fill font-sans text-skin-base
     selection:bg-skin-accent/70 selection:text-skin-inverted;
   }
   /* Mono-forward chrome headings (alexop.dev feel); article body stays sans.
@@ -103,7 +103,7 @@
   }
   section,
   footer {
-    @apply mx-auto max-w-5xl px-4;
+    @apply mx-auto max-w-3xl px-4;
   }
   a {
     @apply focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1
@@ -122,7 +122,6 @@
     prose-p:!text-skin-base
     prose-a:!text-skin-accent prose-a:!decoration-dotted prose-a:decoration-[1.5px] prose-a:underline-offset-[3px]
     hover:prose-a:text-skin-accent prose-blockquote:!border-l-skin-accent/50
-    prose-blockquote:opacity-80
     prose-figcaption:!text-skin-base prose-figcaption:opacity-70
     prose-strong:!text-skin-base
 
@@ -140,6 +139,13 @@
 
   .prose p {
     @apply my-2;
+    text-align: justify;
+    hyphens: auto;
+  }
+  @media (max-width: 640px) {
+    .prose p {
+      text-align: left;
+    }
   }
   .prose a {
     @apply break-words hover:!text-skin-accent;
@@ -232,9 +238,7 @@
 
   code {
     font-size: 0.875em !important;
-    font-family:
-      'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-      'Liberation Mono', 'Courier New', monospace !important;
+    font-family: var(--font-mono) !important;
     font-weight: 400 !important;
   }
 
