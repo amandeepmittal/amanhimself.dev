@@ -23,6 +23,7 @@
   --color-skin-fill: rgb(var(--color-fill));
   --color-skin-base: rgb(var(--color-text-base));
   --color-skin-muted: rgb(var(--color-text-muted));
+  --color-skin-icon: rgb(var(--color-icon));
   --color-skin-accent: rgb(var(--color-accent));
   --color-skin-inverted: rgb(var(--color-fill));
   --color-skin-card: rgb(var(--color-card));
@@ -41,6 +42,7 @@
     --color-fill: 253, 252, 250;
     --color-text-base: 31, 29, 26;
     --color-text-muted: 85, 81, 75;
+    --color-icon: 95, 90, 82;
     --color-accent: 200, 75, 12;
     --color-accent-on-card: 188, 69, 11;
     --color-card: 244, 241, 235;
@@ -52,6 +54,7 @@
     --color-fill: 28, 27, 25;
     --color-text-base: 233, 230, 225;
     --color-text-muted: 168, 162, 158;
+    --color-icon: 168, 162, 158;
     --color-accent: 251, 146, 60;
     --color-accent-on-card: 251, 146, 60;
     --color-card: 38, 36, 34;
