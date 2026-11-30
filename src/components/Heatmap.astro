@@ -1,0 +1,145 @@
+---
+import { buildHeatmap } from '@utils/heatmap';
+
+interface Props {
+  dates: Date[];
+  year: number;
+}
+
+const { dates, year } = Astro.props;
+const { weeks, total, cells, months } = buildHeatmap(dates, year);
+
+const LEGEND = [
+  { level: 0, label: 'None' },
+  { level: 1, label: '1 post' },
+  { level: 2, label: '2+ posts' }
+];
+---
+
+<figure class="heatmap" style={`--weeks: ${weeks}`}>
+  <div class="scroller">
+    <div class="months" aria-hidden="true">
+      {
+        months.map(month => (
+          <span style={`grid-column-start: ${month.column}`}>{month.name}</span>
+        ))
+      }
+    </div>
+    <div class="grid" aria-hidden="true">
+      {
+        cells.map(cell =>
+          cell.inYear ? (
+            <span class="cell" data-level={cell.level} title={cell.title} />
+          ) : (
+            <span class="cell empty" />
+          )
+        )
+      }
+    </div>
+  </div>
+  <figcaption>
+    <span>{total} posts in {year} so far</span>
+    <span class="legend" aria-hidden="true">
+      {
+        LEGEND.map(key => (
+          <span class="key">
+            <span class="cell" data-level={key.level} />
+            {key.label}
+          </span>
+        ))
+      }
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .heatmap {
+    --cell: 11px;
+    --gap: 2px;
+    --bright: #ea580c;
+    margin: 1.5rem 0 0;
+  }
+
+  :global(html[data-theme='dark']) .heatmap {
+    --bright: #fb923c;
+  }
+
+  .scroller {
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .months,
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), var(--cell));
+    column-gap: var(--gap);
+    width: max-content;
+  }
+
+  .months {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    color: rgba(var(--color-text-base), 0.75);
+  }
+
+  .months span {
+    white-space: nowrap;
+  }
+
+  .grid {
+    grid-template-rows: repeat(7, var(--cell));
+    grid-auto-flow: column;
+    row-gap: var(--gap);
+  }
+
+  .cell {
+    display: inline-block;
+    width: var(--cell);
+    height: var(--cell);
+    border-radius: 2px;
+    background: rgb(var(--color-card));
+  }
+
+  .cell.empty {
+    visibility: hidden;
+  }
+
+  .cell[data-level='1'] {
+    background: color-mix(
+      in srgb,
+      rgb(var(--color-accent)) 50%,
+      rgb(var(--color-card))
+    );
+  }
+
+  .cell[data-level='2'] {
+    background: var(--bright);
+    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--bright) 70%, transparent);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: rgba(var(--color-text-base), 0.75);
+  }
+
+  .legend {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.875rem;
+  }
+
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+</style>

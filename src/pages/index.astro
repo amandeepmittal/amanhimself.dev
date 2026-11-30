@@ -4,38 +4,32 @@ import Layout from '@layouts/Layout.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import Card from '@components/Card';
-import Socials from '@components/Socials.astro';
+import AppList from '@components/AppList.astro';
+import Heatmap from '@components/Heatmap.astro';
+import SupportBox from '@components/SupportBox.astro';
+import AsciiArt from '@components/ui/AsciiArt.astro';
 import getBlogListPosts from '@utils/getBlogListPosts';
-import { SOCIALS } from '@config';
+import { APPS } from '@data/apps';
+import portrait from '@data/portrait-ascii.txt?raw';
+
+const RECENT_COUNT = 15;
 
 const posts = await getCollection('blog');
-
 const recentPosts = getBlogListPosts(posts);
-
-const socialCount = SOCIALS.filter(social => social.active).length;
+const year = new Date().getUTCFullYear();
+const publishedDates = recentPosts.map(
+  ({ data }) => new Date(data.pubDatetime)
+);
 ---
 
 <Layout>
   <Header />
   <main id="main-content">
     <section id="hero">
-      <h1>Aman Mittal <span class="username">@amanhimself</span></h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="rss-link"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
-          ><path
-            d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
-          ></path><path
-            d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
-          ></path><circle cx="6" cy="18" r="2"></circle>
-        </svg>
-        <span class="sr-only">RSS Feed</span>
-      </a>
+      <h1>Notes on code and docs</h1>
+      <div class="portrait">
+        <AsciiArt art={portrait} caption="ASCII art portrait of Aman" />
+      </div>
       <div class="hero-intro">
         <p>Hi, I'm Aman, a technical writer and a programmer.</p>
         <p>
@@ -93,92 +87,80 @@ const socialCount = SOCIALS.filter(social => social.active).length;
             class="dotted-link">/about</a
           > page.
         </p>
-        {
-          // only display if at least one social link is enabled
-          socialCount > 0 && (
-            <div class="social-wrapper">
-              <div class="social-links">Social Links:</div>
-              <Socials />
-            </div>
-          )
-        }
       </div>
-
-      {
-        recentPosts.length > 0 && (
-          <section id="recent-posts">
-            <div class="section-head">
-              <h2>Recent Posts</h2>
-              <a href="/blog/" class="section-link">
-                all posts →
-              </a>
-            </div>
-            <ul class="mt-6">
-              {recentPosts.map(
-                ({ data, id }, index) =>
-                  index < 15 && (
-                    <Card
-                      href={`/blog/${id}/`}
-                      frontmatter={data}
-                      secHeading={false}
-                    />
-                  )
-              )}
-            </ul>
-          </section>
-        )
-      }
-
-      <section id="projects">
-        <div class="section-head">
-          <h2>Apps</h2>
-          <a href="/projects/" class="section-link">all apps & projects →</a>
-        </div>
-        <p class="apps-line">
-          I build small apps on the side: <a href="/rht" class="icon-link"
-            ><img
-              src="/rht-icon.png"
-              alt=""
-              class="inline-icon"
-              style="--tilt: -8deg"
-            /><span class="dotted-link">RHT</span></a
-          > for building a daily reading habit, <a
-            href="/lasttimei"
-            class="icon-link"
-            ><img
-              src="/lasttimei-icon.png"
-              alt=""
-              class="inline-icon"
-              style="--tilt: 7deg"
-            /><span class="dotted-link">Last Time I</span></a
-          > for tracking when you last did important tasks, and <a
-            href="/skillsbar"
-            class="icon-link"
-            ><img
-              src="/skillsbar-icon.png"
-              alt=""
-              class="inline-icon"
-              style="--tilt: -5deg"
-            /><span class="dotted-link">SkillsBar</span></a
-          > for browsing Claude Code and Codex skills from the macOS menu bar.
-        </p>
-      </section>
     </section>
 
-    <Footer />
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts">
+          <div class="section-head">
+            <h2>Recent Posts</h2>
+            <a href="/blog/" class="section-link">
+              all posts →
+            </a>
+          </div>
+          <ul class="mt-6">
+            {recentPosts.slice(0, RECENT_COUNT).map(({ data, id }) => (
+              <Card
+                href={`/blog/${id}/`}
+                frontmatter={data}
+                secHeading={false}
+              />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>Apps I build</h2>
+        <a href="/projects/" class="section-link">all apps & projects →</a>
+      </div>
+      <AppList apps={APPS} />
+    </section>
+
+    <section id="activity">
+      <h2>Posts in {year}</h2>
+      <Heatmap dates={publishedDates} year={year} />
+    </section>
+
+    <section id="support">
+      <SupportBox />
+    </section>
   </main>
+  <Footer />
 
   <style>
     @reference "../styles/base.css";
-    /* ===== Hero Section ===== */
     #hero {
-      @apply pb-8 pt-10;
+      @apply grid gap-x-8 gap-y-6 pb-8 pt-10;
+    }
+    @media (min-width: 768px) {
+      #hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+      }
+      #hero h1 {
+        grid-column: 1 / -1;
+      }
+      .portrait {
+        max-width: none;
+      }
     }
     #hero h1 {
-      @apply my-4 inline-block text-2xl font-bold sm:my-6 sm:text-3xl;
+      @apply m-0 font-bold;
+      font-size: clamp(1.625rem, 1rem + 2.5vw, 2.25rem);
+      line-height: 1.15;
     }
-    .hero-intro {
-      @apply text-base leading-relaxed;
+    .portrait {
+      width: 100%;
+      max-width: 28rem;
+    }
+    .hero-intro p {
+      @apply my-0 mb-3;
+      font-size: 1.0625rem;
+      line-height: 1.7;
     }
     .highlight {
       background-color: transparent;
@@ -225,58 +207,24 @@ const socialCount = SOCIALS.filter(social => social.active).length;
         transition: none;
       }
     }
-    #hero .rss-link {
-      @apply mb-6;
-    }
-    #hero .rss-icon {
-      @apply mb-2 h-6 w-6 scale-110 sm:mb-3 sm:scale-125;
-      fill: #f26522;
-    }
-    #hero p {
-      @apply my-2;
-    }
-    /* @handle rendered as a quiet code token, not a solid slab */
-    .username {
-      background-color: rgb(var(--color-card));
-      color: rgb(var(--color-text-base));
-      border: 1px solid rgb(var(--color-border));
-      padding: 2px 12px;
-      display: inline-block;
-      font-size: 1.25rem;
-      font-weight: 500;
-      border-radius: 6px;
-      vertical-align: middle;
-      opacity: 0.9;
-    }
-    .social-wrapper {
-      @apply mt-4 flex flex-col sm:flex-row sm:items-center;
-    }
-    .social-links {
-      @apply mb-1 mr-2 whitespace-nowrap sm:mb-0;
-    }
-
-    /* ===== Featured & Recent Posts Sections ===== */
-    #recent-posts {
+    #recent-posts,
+    #projects,
+    #activity {
       @apply pb-8 pt-14;
     }
-    #recent-posts h2 {
-      @apply text-2xl font-semibold tracking-tight;
-    }
-    /* ===== Projects Section ===== */
-    #projects {
-      @apply pb-8 pt-14;
+    #support {
+      @apply pb-8 pt-10;
     }
     .section-head {
       @apply flex items-baseline justify-between;
     }
-    #projects h2 {
+    #recent-posts h2,
+    #projects h2,
+    #activity h2 {
       @apply text-2xl font-semibold tracking-tight;
     }
     .section-link {
-      @apply text-xs text-skin-base opacity-60 transition-opacity hover:underline hover:opacity-100;
-    }
-    #projects .apps-line {
-      @apply mt-6 leading-loose;
+      @apply text-xs text-skin-base opacity-75 transition-opacity hover:underline hover:opacity-100;
     }
   </style>
 </Layout>
