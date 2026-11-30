@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'aside';
+  filled?: boolean;
+}
+
+const { as: Tag = 'div', filled = false, ...attributes } = Astro.props;
+---
+
+<Tag class:list={['card', { filled }]} {...attributes}>
+  <slot />
+</Tag>
+
+<style>
+  .card {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgb(var(--color-border));
+    border-radius: 0.375rem;
+  }
+
+  .filled {
+    background: rgb(var(--color-card));
+  }
+
+  .filled :global(a) {
+    color: rgb(var(--color-accent-on-card, var(--color-accent)));
+  }
+</style>

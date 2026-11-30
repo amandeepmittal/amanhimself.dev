@@ -1,0 +1,40 @@
+---
+interface Props {
+  links: readonly { label: string; href: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="link-row">
+  {
+    links.map(link => (
+      <li>
+        <a href={link.href}>{link.label}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  a {
+    color: rgb(var(--color-accent));
+    text-decoration: underline dotted 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration-style: solid;
+  }
+</style>

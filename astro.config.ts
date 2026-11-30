@@ -9,6 +9,7 @@ import remarkCollapse from 'remark-collapse';
 import sitemap from '@astrojs/sitemap';
 import { SITE } from './src/config';
 import { remarkReadingTime } from './src/utils/remark-reading-time';
+import { codeBlockChrome } from './src/utils/code-block';
 
 const EXCLUDED_FROM_SITEMAP = ['/search/', '/posts-count/'];
 
@@ -54,7 +55,7 @@ export default defineConfig({
         dark: 'min-dark'
       },
       wrap: true,
-      transformers: []
+      transformers: [codeBlockChrome()]
     }
   },
   vite: {
