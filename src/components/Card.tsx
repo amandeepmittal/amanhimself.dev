@@ -51,7 +51,7 @@ export default function Card({ href, frontmatter, secHeading = true }: Props) {
       >
         <time
           dateTime={isoDate}
-          className="whitespace-nowrap font-mono text-xs tabular-nums text-skin-base opacity-50"
+          className="whitespace-nowrap font-mono text-xs tabular-nums text-skin-base opacity-75"
         >
           {formattedDate}
         </time>
