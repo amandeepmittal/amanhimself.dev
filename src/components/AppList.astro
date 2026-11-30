@@ -1,0 +1,65 @@
+---
+import type { App } from '@data/apps';
+
+interface Props {
+  apps: App[];
+}
+
+const { apps } = Astro.props;
+---
+
+<ul class="apps">
+  {
+    apps.map(app => (
+      <li>
+        <img src={app.icon} alt="" width="40" height="40" class="app-icon" />
+        <a href={app.href}>{app.name}</a>
+        <p class="tagline">{app.tagline}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .apps {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.125rem 1rem;
+    align-items: center;
+    padding-block: 0.75rem;
+    border-bottom: 1px dashed rgb(var(--color-border));
+  }
+
+  .app-icon {
+    grid-row: span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5625rem;
+  }
+
+  a {
+    font-weight: 500;
+    line-height: 1.5;
+    color: rgb(var(--color-text-base));
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: rgb(var(--color-accent));
+    text-decoration: underline dotted 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .tagline {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: rgba(var(--color-text-base), 0.75);
+  }
+</style>

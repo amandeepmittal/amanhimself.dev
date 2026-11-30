@@ -1,0 +1,67 @@
+88@@@@@@@@@@@@@@@@@@@@@@888@@8880GCCGGGGGGGGGGGGGGGGGGGGG0000GCLffCCCLfGttttttttt11tttttttttt18@@@@@
+@08@@@@@@@@@@@@@@@@@@@@@@@@@880GCCGGGGGGGGGG0000000GGGGGCCCLt1iiii1111tf;1fffttttttttttttfff;.0@@@@@
+@G8@@@@@@@@@@@@@@@@@@@@@@880GCCCGGGGGGGGGG000CLLfft111111iiii11111ttLLfi11111ttttttttttfft1: ,8@@@@@
+C88@@@@@@@@@@@@@@@@@@@@@88GCCCGGGGGGGGG00GGfi;i1tttfLft111i1111111if000000LfLfttttfftffti1i;1L@@@@@@
+GLG8@@@@@@@@@@@@@@@@@@@@880CCCGGGGGGGGGLt;:,.,;ii1i1i111111t11t11fC088@@@@@@@8ffLtLLffL1t088@@@@@@@@
+@@GC8@@@@@@@@@@@@@@@@@@@880CCGGGGGGCCLi,.....,:;;1;;,.,,.:;i1ttt1C88@@@@@@@80GLffttfffL8@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@880CCGGGCf1i1i. .......,,:,,,. ..,..,ittttfLCGGGGCLftttttttttttfLG0008@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@80GCCCLi:::,  .            ......;i,.;tttffffffffffLLLLCGGG0088888888@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@88Ci11:..,.  ..    ..        ....:;::,1CCCGGG0008888888888880GGCG888@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@88L:Gi ..  .:;::::;;::,.         ..,1;.L88888888888888888888ftL11008@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@88Ci0i .   ;tttttt11iii;:.        ..,, 1@88888@@@@@@@@@@@888tC0t1CCG@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@88Gi01 .  .itffftt1111iii;,        ....C800000GCGGGGGCCCCffLfLLLLCCG@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@018G.   .itfLftttt111111i:,  .    ,,:t1tttffffCG000000000000000008@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@8G1LGL,  :ffLLLLLfftttttttttt1;,,,;,iCCCGGG0088@@@@@@@@@@@@@@@888@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@8L1ttCC. iCLLf1iiii;;i11i;:;;:::1LLi88888888@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@0Cfif1ii 1CLf;.      .:::.       iL1f88888@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@80fit;fL:tCft;,,. .   ;i:  .. ...;L11@@@@@@@@@@@@@@008@@@@@@888888@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@8f1t1i:;LGLfi;:.   .:tL1,.   .:tLGffG0000000000800CC00GGGGGG080GG8@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@8LfCLtLLCCCCLLftttffLCCLLftttfLCCGLLCCCCCCCGGG08888888000008@88008@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@LCCCGCCCCCCCCGGGGGCCCCCCCCCCCCCCCCCCC08888@8@@@@@@@@@@@@8CttC088@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@LLGCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCG00000@@@@@@@@@@@@@GLCfG@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@8@LfCCCCCCCCCCCCLLLLLLLLLLLLLLLLLLLLLLCt1LCG8GLCCG@@@@@@@8L;iG@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@Ci;:,,:i1tt1t1i;;;;;::::,:;;;iiiiiii1, .,it:;i;;8@8008800:.t0@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@8f;.       .,,,:,i1ttttttff1:t1ttt111i11      .,i11LLLfffftttttfLLG@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@8GL1.              . 1ffLLftttt1,111tft1ttt1           .,;1fLfttt11ii;C@@@@@@@@
+@@@@@@@@@@@@@@@@@@0Li,         ..,,,,,,,,,;1111tfft1;,;;::;;::;1;               .iLLfftttt10@@@@@@@@
+@@@@@@@@@@@@@@@Li:            .fLCCLLffffffffffffLLLLf1i;,,::;:1:                 ;CLLLffff8@@@@@@@@
+@@@@@@@@@@@@@@f               .tfLLLCCL1itftfLLLLLLLLLCLLft111it:                  LCLLLLLC8@@@@@@@@
+@@@@@@@@@@@@@8, .             .fftfLLLCCCCLft1tt1fLffffLLLLLft1i.                  ;CLLLLLC@@@@@@@@@
+@@@@@@@@@@@@C,                 ::::::::::::itiiii11ttti........                     ;CLLLLC@@@@@@@@@
+@@@@@@@@@@@L                               ,LLLLLLLffLt                              1LLLLG@@@@@@@@@
+@@@@@@@@@@@,                      .::::::;;ifffLLLLCCCLtfffLLCLi.                    ,LLLfG@@@@@@@@8
+@@@@@@@@@@8,                     1G0GGCCLLLfffffffffffLGGG000000C1                    iLLf0@@@@@@@@8
+@@@@@@@@@@@f                     CGCCCCCCCCCCCCCCCCCCCCCCCCCLLLLCL                    .fLf8@@@@@@@@8
+@@8888800081                     tCLLCCCLLLCLCCCCCCLLCCCCCCCCCCCCL.                    ;LL8@@@@@@@@8
+LLfffffttti                      iCCCCCCCCCCCCCLLLLLLLffftttt111ii                     .tL8@@@@@@@88
+:::::,,,..                       .:,,,,,,,,,fffftttttt1i,,,:::                          :C@@@@@@@@88
+i;;:::,,,..                        ittttttffLLfLLLLLffffG0088@01,                       :G@@@@@@@@88
+:::,,,....                        :0GCLfftt11t11ttttt1tfCGGG088@8Ci                     .G@@@@@@@@88
+:,,,,.....                        .CGCCCCCLLLf11111ttttLCCGGGGGCGGC.                     C@@@@@@@@80
+,,,,.......                        fCCCCCCCCCCCCCCCCCCGCCCCCCCCCLLL.                     t@@@@@@@@8G
+,,,,.......                        fGCGGGGCCCGGCCCCGGCCCCCCLLLLLLtt.                     ;@8@@@@@88C
+,,,,.......                       :Gfffffffff111111iiii;i1t1iii111,                      ,8@8@@@@88L
+,,,.......                        1t;;;;;;;;;,:;;;;;ii1:i1111111it:                       ;8@8@@@80L
+,,,,.....                         :ii1ii11i1i;ii1111111i;ii1111ii1:                        :8@@@@80L
+,,,......                         .1ii;;;ii11;11i111iii;;11ttttttL1                         f@8888G:
+,,,.......                         fLfffffLLCLLCLCCCCCCCGGGGGGGGG0L                         L@8888C,
+,,,......                          1GGGGGGGGGGGGGGGGGGGGCGGGGGGGGGC                         0@8888L,
+........                           ,LCCCCCCCCCLLLLLLLLffffffttt111i                         188888f,
+.......                             tCLft1111f1iiiiiiiii1fffLCLCi                            t@8881,
+.......                            i0GCLftt1i1fttttt11tttfCCG08@C.                           L@880i,
+.......                           10000GGCCLLft1ttttttttLCGG0008@;                          ;@8880;,
+.......                           LGGGGGGCCCCCLLLCCLCCCCCCGGGGGG0;                          C@888G:,
+ .....                            f0GGGGGGGGGGGGGGGGGGGGGCCCCCCCG;                          f8080C::
+                                  :ftttfffftffLCCLLLCCCCCCCCCCCLGf                         iGGGGGL.;
+CLt1;:                             1ttt1t11i;:;;;;::;1tttfLLLLLLLf                         itfLfC1
+00880C1iiiii;::::;;;:::,::::;;;:;;;fLffLLfftt,.........,LLLffLLfff1iiii1ii1111111111ii11tLCCLCGGGLff
+000000888888GLffLLLLff1iiii111111111ffffffLfftttttt111iittfffLLLLLLfLLLLLLLLCLLLCCCCCCCG8@@88800GGG0
+0GGG00GGG00GCLLLLCCCLftfffLffftttffLLLLLCCCCCCCLLLLLLLLLtt1111tttfffffffffttffffffffffLC000000GGCCCC
+000000000000CfLLLLffLffffffffffftfLLCCCCCCLLLLLLLLLLLLLLLLLfLfffLCfLftff1i11tttttffffLC088880000GGGG
+000000000000GLfffffftftt111ttttfffff1iii111iiiit111ttt11tft11tfttCfttttttffttttfLfffffL080000GGGGCLL
+GCCCCCCCCCCCLfftffffffftttttfffttttf;;;:;;;;;.:i::;;;;::;iiiiiii1tt1tttfffttttfffttffLC0GGGGCCCCCLLL
+GGGGGGGGGGGGGCCLfLLLLLLLLfffffLLLLLL;i1iii1i;.:;::::,::,i1ttttttt1ttttfffLLLLCCLLLCCCG088800000GGGGG
+88800000000000GGGCCCCGCGCCCCCCCCCGGGftffftff1i;iiiiiiii;i111111t1tGG0GGGGGGGGGG0G00GG00GCGG000000GGG
+GGGGGGGGGGGGGGCLLLLLLLLLLLLLLLLLLLLLCCLLLLLLLLLLLLLLLLLLLLLLLLLLLLLffLLLCCCCCLLfLffftLLLLLCLLLLLLLLL
+CCCCCCCCCCCCCLffttttt1tttttttffffffCCCCLCCCCLCCCCCCCCCCCCCCCCCCLCt11ttttfffftttttttffCG000GG00GGGGGG
+GGGGGGGGGGGGCCCLLLLfffLLLLLLLLLffffftLLfttttt11ttttttfftffLfffffLLfLCCCCCLLLftffLtfCCGGGG00GG0GGGGCC
