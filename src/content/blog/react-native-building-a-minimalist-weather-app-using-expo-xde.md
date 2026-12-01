@@ -37,6 +37,7 @@ Open the Expo XDE after its installation and click on the “Create New Project�
 Enter the name of your application and click on “Create”. The name of the application will be in lowercase, I don’t know why, Expo XDE UI does not support uppercase characters.
 
 <img src='https://cdn-images-1.medium.com/max/800/0*NyV0f0GPNVnTeJHd.png' alt="Expo XDE dialog for naming the new project in lowercase" />
+
 ![Expo XDE creating the project and installing its dependencies](https://cdn-images-1.medium.com/max/800/0*JIjaFynv5BRNDAh4.png)
 
 Expo, behind the scenes using React Native Package manager to simulate the application and the load dependencies from the app’s `package.json` file. The benefit of using Expo XDE is that you do not have to open multiple terminal windows and you can test the app while still developing on a real device. Once it is done with the process of generating a source code of our app, we can start it in a simulator on our local machine to see the default app it comes with.
