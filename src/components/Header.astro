@@ -90,11 +90,6 @@ const { activeNav } = Astro.props;
                 ></path>
               </svg>
               <span class="sr-only">Search</span>
-              <kbd
-                class="hidden sm:inline-block ml-2 px-2 py-1 text-xs font-medium text-skin-muted bg-skin-card border border-skin-line rounded"
-              >
-                ⌘K
-              </kbd>
             </LinkButton>
           </li>
           {
@@ -204,11 +199,6 @@ const { activeNav } = Astro.props;
   }
   @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
     nav ul li:has(#theme-btn) {
-      display: none;
-    }
-  }
-  @media (max-width: 1023px) {
-    nav kbd {
       display: none;
     }
   }
