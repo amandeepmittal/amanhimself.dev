@@ -39,7 +39,7 @@
 
 @layer base {
   :root,
-  html[data-theme='light'] {
+  [data-theme='light'] {
     --color-fill: 253, 252, 250;
     --color-text-base: 31, 29, 26;
     --color-text-muted: 85, 81, 75;

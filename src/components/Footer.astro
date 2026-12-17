@@ -4,9 +4,10 @@ import { SITE } from '@config';
 
 export interface Props {
   noMarginTop?: boolean;
+  theme?: 'light';
 }
 
-const { noMarginTop = false } = Astro.props;
+const { noMarginTop = false, theme } = Astro.props;
 const currentYear = new Date().getFullYear();
 const siteUrl = encodeURIComponent(SITE.website);
 const staticQuestHost = encodeURIComponent('amanhimself.dev/');
@@ -27,7 +28,10 @@ const WEBRINGS = [
 ];
 ---
 
-<footer class:list={['site-footer', { 'mt-auto': !noMarginTop }]}>
+<footer
+  class:list={['site-footer', { 'mt-auto': !noMarginTop }]}
+  data-theme={theme}
+>
   <div class="footer-row">
     <p class="copyright">
       Copyright © {currentYear} Aman Mittal · Licensed under
