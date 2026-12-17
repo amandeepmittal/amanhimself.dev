@@ -1,0 +1,5 @@
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+
+/.well-known/ard.json
+  Content-Type: application/ai-catalog+json
