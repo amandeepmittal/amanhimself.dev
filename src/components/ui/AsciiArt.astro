@@ -16,8 +16,8 @@ const columns = Math.max(...art.split('\n').map(line => line.length));
 <style>
   .ascii-art {
     --mono-advance: 0.632;
-    --ascii-bg: #1f1d1a;
-    --ascii-fg: #f4f1eb;
+    --ascii-bg: #18181b;
+    --ascii-fg: #f4f4f5;
     width: 100%;
     margin: 0;
     container-type: inline-size;
@@ -36,7 +36,7 @@ const columns = Math.max(...art.split('\n').map(line => line.length));
     border-radius: 0.5rem;
     background: var(--ascii-bg);
     color: var(--ascii-fg);
-    font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: calc((100cqw - 1.5rem) / var(--columns) / var(--mono-advance));
     line-height: 1.2;
     white-space: pre;

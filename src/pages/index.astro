@@ -7,10 +7,8 @@ import Card from '@components/Card';
 import AppList from '@components/AppList.astro';
 import Heatmap from '@components/Heatmap.astro';
 import SupportBox from '@components/SupportBox.astro';
-import AsciiArt from '@components/ui/AsciiArt.astro';
 import getBlogListPosts from '@utils/getBlogListPosts';
 import { APPS } from '@data/apps';
-import portrait from '@data/portrait-ascii.txt?raw';
 
 const RECENT_COUNT = 15;
 
@@ -27,9 +25,6 @@ const publishedDates = recentPosts.map(
   <main id="main-content">
     <section id="hero">
       <h1>Notes on code and docs</h1>
-      <div class="portrait">
-        <AsciiArt art={portrait} caption="ASCII art portrait of Aman" />
-      </div>
       <div class="hero-intro">
         <p>Hi, I'm Aman, a technical writer and a programmer.</p>
         <p>
@@ -43,6 +38,8 @@ const publishedDates = recentPosts.map(
             ><img
               src="/expo-logo.svg"
               alt=""
+              width="24"
+              height="24"
               class="inline-icon logo-tile"
               style="--tilt: -6deg"
             /><span class="dotted-link">Expo</span></a
@@ -58,6 +55,8 @@ const publishedDates = recentPosts.map(
             ><img
               src="/vercel-logo.svg"
               alt=""
+              width="24"
+              height="24"
               class="inline-icon logo-tile"
               style="--tilt: 5deg"
             /><span class="dotted-link">Vercel</span></a
@@ -69,6 +68,8 @@ const publishedDates = recentPosts.map(
             ><img
               src="/draftbit-logo.svg"
               alt=""
+              width="24"
+              height="24"
               class="inline-icon logo-tile"
               style="--tilt: -4deg"
             /><span class="dotted-link">Draftbit</span></a
@@ -144,28 +145,12 @@ const publishedDates = recentPosts.map(
   <style>
     @reference "../styles/base.css";
     #hero {
-      @apply grid gap-x-8 gap-y-6 pb-8 pt-10;
-    }
-    @media (min-width: 768px) {
-      #hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: start;
-      }
-      #hero h1 {
-        grid-column: 1 / -1;
-      }
-      .portrait {
-        max-width: none;
-      }
+      @apply grid gap-y-6 pb-8 pt-10;
     }
     #hero h1 {
       @apply m-0 font-bold text-skin-display;
       font-size: clamp(1.625rem, 1rem + 2.5vw, 2.25rem);
       line-height: 1.15;
-    }
-    .portrait {
-      width: 100%;
-      max-width: 28rem;
     }
     .hero-intro p {
       @apply my-0 mb-3;
