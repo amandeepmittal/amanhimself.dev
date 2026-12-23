@@ -86,7 +86,7 @@ import Footer from '@components/Footer.astro';
       <a href="mailto:amanmittal.work@gmail.com">amanmittal.work@gmail.com</a>
     </p>
   </main>
-  <Footer />
+  <Footer theme="light" />
 </Layout>
 
 <style is:global>
@@ -102,6 +102,7 @@ import Footer from '@components/Footer.astro';
 
 <style>
   .page-wrap {
+    width: 100%;
     max-width: 700px;
     margin: 0 auto;
     padding: 40px 24px 40px;
@@ -187,8 +188,24 @@ import Footer from '@components/Footer.astro';
     color: #30d158;
     text-decoration: underline;
     text-underline-offset: 2px;
+    overflow-wrap: anywhere;
   }
   a:hover {
     color: #28b84c;
+  }
+
+  @media (max-width: 640px) {
+    .page-wrap {
+      padding: 24px 16px 32px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    .subtitle {
+      margin-bottom: 24px;
+    }
+    .faq-item {
+      padding: 14px 16px;
+    }
   }
 </style>
