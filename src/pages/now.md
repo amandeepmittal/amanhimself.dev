@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/GenericLayout.astro
 title: 'Now'
+description: 'What Aman Mittal is focused on right now: Expo documentation, docs-as-code workflows, technical writing, developer education, reading, and daily gear.'
 showSlashLink: true
 ---
 

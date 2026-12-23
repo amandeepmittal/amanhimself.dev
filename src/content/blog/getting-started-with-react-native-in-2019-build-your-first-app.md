@@ -6,7 +6,7 @@ slug: getting-started-with-react-native-in-2019-build-your-first-app
 draft: false
 tags:
   - react-native
-description: ''
+description: 'Build your first React Native app using React Native CLI, View, Text, StyleSheet, and FlatList in this 2019 beginner setup guide for iOS and Android.'
 ---
 
 ![](https://i.imgur.com/p0FiCt8.jpg)

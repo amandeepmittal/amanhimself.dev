@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/AboutLayout.astro
 title: 'About'
+description: 'About Aman Mittal, a technical writer and documentation engineer at Expo based in Delhi, India. Work history, open source, speaking, and publications.'
 showSlashLink: true
 ---
 

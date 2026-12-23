@@ -27,9 +27,16 @@ let tags = getUniqueTags(publishedPosts);
 let totalPostsCount = publishedPosts.length;
 const paginatedPostsWithRT = await getPostsWithRT(paginatedPosts);
 const pageSuffix = currentPage > 1 ? `, page ${currentPage}` : '';
+const blogDescription =
+  currentPage > 1
+    ? `Page ${currentPage} of ${totalPages} in the amanhimself.dev blog archive (${totalPostsCount} posts). Articles on code, docs, Expo, React Native, and AI by Aman Mittal.`
+    : `Archive of ${totalPostsCount} posts by Aman Mittal on amanhimself.dev covering Expo, React Native, technical writing, docs-as-code, and AI workflows.`;
 ---
 
-<Layout title={`Blog${pageSuffix} | ${SITE.title}`}>
+<Layout
+  title={`Blog${pageSuffix} | ${SITE.title}`}
+  description={blogDescription}
+>
   <Header activeNav="blog" />
   <Main
     pageTitle="Blog"

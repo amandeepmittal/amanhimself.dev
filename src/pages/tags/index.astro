@@ -15,7 +15,10 @@ const publishedPosts = posts.filter(publishedPostFilter);
 let tags = getUniqueTags(publishedPosts);
 ---
 
-<Layout title={`Tags | ${SITE.title}`}>
+<Layout
+  title={`Tags | ${SITE.title}`}
+  description={`Browse all ${tags.length} topic tags across ${publishedPosts.length} blog posts on amanhimself.dev, from React Native, Expo, and TypeScript to AI agents and writing.`}
+>
   <Header />
   <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
     <ul class="mt-6 flex flex-wrap gap-x-2.5 gap-y-2 p-0">

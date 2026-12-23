@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/GenericLayout.astro
 title: 'Slashes a.k.a. Other pages'
+description: 'Directory of slash pages on amanhimself.dev, including /about, /now, /ai, /been, /links, /projects, /posts-count, /blog, /search, /rss.xml, and /llms.txt.'
 ---
 
 A collection of all **/slash** pages on this site.

@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/LinksLayout.astro
 title: 'All Links'
+description: 'Find Aman Mittal (@amanhimself) across the web: GitHub, X, LinkedIn, Bluesky, Goodreads, Medium, and Dev.to profiles in one place.'
 showSlashLink: true
 ---
 

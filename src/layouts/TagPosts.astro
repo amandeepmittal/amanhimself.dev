@@ -14,13 +14,28 @@ export interface Props {
   paginatedPosts: CollectionEntry<'blog'>[];
   tag: string;
   tagName: string;
+  totalPosts?: number;
 }
 
-const { currentPage, totalPages, paginatedPosts, tag, tagName } = Astro.props;
+const {
+  currentPage,
+  totalPages,
+  paginatedPosts,
+  tag,
+  tagName,
+  totalPosts = paginatedPosts.length
+} = Astro.props;
 const pageSuffix = currentPage > 1 ? `, page ${currentPage}` : '';
+const postLabel = totalPosts === 1 ? 'post' : 'posts';
+const pageDetail =
+  currentPage > 1 ? ` (page ${currentPage} of ${totalPages})` : '';
+const tagDescription = `Browse ${totalPosts} ${postLabel} tagged "${tagName}" on amanhimself.dev${pageDetail}. Technical guides, engineering notes, and articles written by Aman Mittal.`;
 ---
 
-<Layout title={`Tag: ${tagName}${pageSuffix} | ${SITE.title}`}>
+<Layout
+  title={`Tag: ${tagName}${pageSuffix} | ${SITE.title}`}
+  description={tagDescription}
+>
   <Header />
   <Main
     pageTitle={[`Tag:`, `${tagName}`]}

@@ -6,7 +6,7 @@ slug: getting-started-with-react-native-and-expo-using-hooks-in-2020
 draft: false
 tags:
   - expo
-description: ''
+description: 'Learn how to build a React Native and Expo app with the useState Hook, React Navigation stack screens, and react-native-paper.'
 ---
 
 We live in the world of a variety of mobile devices majorly dominated by two platforms, iOS, and Android. It is a two-horse race and I am sure we can all agree on that. Building a mobile application is not an easy task though.
