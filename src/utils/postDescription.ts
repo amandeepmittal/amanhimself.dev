@@ -4,6 +4,7 @@ const MIN_LENGTH = 40;
 const MAX_LENGTH = 160;
 const FENCE = /^(```|~~~)/;
 const NON_PROSE_START = /^(!\[|<|>|#|\||[-*+] |\d+\. |import |export |\{)/;
+const LIST_ITEM = /^(?:[-*+]|\d+\.)\s+/;
 const META_LINE = /^(originally published|updated:|updated on|last update)/i;
 
 const isProse = (line: string) => !NON_PROSE_START.test(line);
@@ -33,6 +34,7 @@ export const extractDescription = (body: string) => {
   const lines = body.split('\n').map(line => line.trim());
   let inFence = false;
   let shortCandidate = '';
+  let listFallback = '';
   let i = 0;
   while (i < lines.length) {
     if (FENCE.test(lines[i])) {
@@ -49,13 +51,32 @@ export const extractDescription = (body: string) => {
       block.push(lines[i]);
       i += 1;
     }
-    if (!isProse(block[0])) continue;
+    if (!isProse(block[0])) {
+      if (LIST_ITEM.test(block[0])) {
+        const listText = stripMarkdown(
+          block.map(line => line.replace(LIST_ITEM, '')).join(' ')
+        );
+        if (listText && !META_LINE.test(listText)) {
+          if (
+            listText.length >= MIN_LENGTH &&
+            listFallback.length < MIN_LENGTH
+          ) {
+            listFallback = truncate(listText);
+          } else {
+            listFallback ||= truncate(listText);
+          }
+        }
+      }
+      continue;
+    }
     const text = stripMarkdown(block.join(' '));
     if (META_LINE.test(text)) continue;
     if (text.length >= MIN_LENGTH) return truncate(text);
     shortCandidate ||= text;
   }
-  return shortCandidate;
+  return listFallback.length >= MIN_LENGTH
+    ? listFallback
+    : shortCandidate || listFallback;
 };
 
 export const postDescription = (post: CollectionEntry<'blog'>) =>

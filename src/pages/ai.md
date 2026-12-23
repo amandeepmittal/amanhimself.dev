@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/GenericLayout.astro
 title: 'AI'
+description: 'How Aman Mittal uses AI tools on amanhimself.dev. Every blog post is written by Aman, with AI used for autocompletion, minor fixes, and research.'
 showSlashLink: true
 ---
 

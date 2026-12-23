@@ -45,7 +45,10 @@ const bars = yearly.map((entry, idx) => {
 });
 ---
 
-<Layout title={`Post counts | ${SITE.title}`}>
+<Layout
+  title={`Post counts | ${SITE.title}`}
+  description={`Yearly archive of ${totalPosts} published blog posts on amanhimself.dev, showing how many articles Aman Mittal wrote each year since 2016.`}
+>
   <Header />
   <Main
     pageTitle="Post counts"

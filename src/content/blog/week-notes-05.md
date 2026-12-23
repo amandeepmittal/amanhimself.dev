@@ -6,7 +6,7 @@ slug: week-notes-05
 draft: false
 tags:
   - notes
-description: ''
+description: 'Week notes 05: building local markdown scripts for llms.txt at work, trying PICO-8, updating blog code block themes, and finishing Masters of Doom.'
 ---
 
 - My mental health has not been the best this week. It's been difficult to focus to watch/read/listen due to lack of sleep.

@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/GenericLayout.astro
 title: 'Been'
-description: 'A list of countries I have visited.'
+description: 'Countries Aman Mittal has visited so far, from Austria, Czechia, Germany, and the Netherlands to Poland, Slovakia, Belgium, Ukraine, and the UAE.'
 showSlashLink: true
 ---
 

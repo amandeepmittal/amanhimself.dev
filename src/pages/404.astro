@@ -24,7 +24,11 @@ const recentPosts = getBlogListPosts(await getCollection('blog')).slice(
 );
 ---
 
-<Layout title={`Page not found | ${SITE.title}`} noindex>
+<Layout
+  title={`Page not found | ${SITE.title}`}
+  description="Page not found on amanhimself.dev. Browse recent posts, explore the full blog archive, or search articles written by Aman Mittal."
+  noindex
+>
   <Header />
 
   <main id="main-content">
