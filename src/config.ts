@@ -3,7 +3,7 @@ import type { Site, SocialObjects } from './types';
 export const SITE: Site = {
   website: 'https://amanhimself.dev/', // replace this with your deployed domain
   author: 'Aman Mittal',
-  desc: "I'm Aman Mittal (@amanhimself), a technical writer and documentation engineer at Expo. Notes on code, docs-as-code, React Native, AI agents, and apps.",
+  desc: "I'm Aman Mittal (@amanhimself), a technical writer and documentation engineer. Notes on code, docs-as-code, React Native, AI agents, and apps.",
   title: 'amanhimself.dev',
   ogImage: '/og.png',
   lightAndDarkMode: true,
