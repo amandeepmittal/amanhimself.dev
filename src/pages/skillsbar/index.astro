@@ -403,6 +403,7 @@ import Footer from '@components/Footer.astro';
 
 <style>
   .page-wrap {
+    width: 100%;
     max-width: 860px;
     margin: 0 auto;
     padding: 40px 24px 30px;
@@ -447,6 +448,7 @@ import Footer from '@components/Footer.astro';
   }
   .nav-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
@@ -520,6 +522,12 @@ import Footer from '@components/Footer.astro';
     border-radius: 16px;
     background: #fff;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .hero > *,
+  .details > *,
+  .hero-heading > div {
+    min-width: 0;
   }
 
   .badges {
@@ -726,6 +734,8 @@ import Footer from '@components/Footer.astro';
   }
   .terminal-body code {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 13px;
     color: #e5e5ea;
     background: none;
@@ -851,6 +861,9 @@ import Footer from '@components/Footer.astro';
     .hero-shot img {
       max-width: 260px;
     }
+    .hero-shot figcaption {
+      margin: 8px auto 0;
+    }
     .details {
       grid-template-columns: 1fr;
     }
@@ -859,6 +872,34 @@ import Footer from '@components/Footer.astro';
     }
     .shot img {
       width: 180px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-wrap {
+      padding: 24px 16px 24px;
+    }
+    .hero {
+      padding: 20px;
+      gap: 20px;
+    }
+    .hero-heading {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-heading h2 {
+      font-size: 28px;
+    }
+    .hero-heading p {
+      font-size: 16px;
+    }
+    .features-card,
+    .install-card {
+      padding: 16px;
+    }
+    .terminal-body {
+      padding: 12px;
+      font-size: 13.5px;
     }
   }
 </style>
