@@ -5,6 +5,10 @@ import '@fontsource/atkinson-hyperlegible-next/latin-400-italic.css';
 import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
 import '@fontsource/atkinson-hyperlegible-mono/latin-400.css';
 import '@fontsource/atkinson-hyperlegible-mono/latin-700.css';
+import sansRegularUrl from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
+import monoRegularUrl from '@fontsource/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-400-normal.woff2?url';
+import monoBoldUrl from '@fontsource/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-700-normal.woff2?url';
+import toggleThemeScript from '@utils/toggle-theme.js?raw';
 import '@styles/base.css';
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -19,6 +23,7 @@ export interface Props {
   scrollSmooth?: boolean;
   alternateMarkdown?: string;
   noindex?: boolean;
+  preloadFonts?: boolean;
 }
 
 const {
@@ -30,7 +35,8 @@ const {
   modDatetime,
   scrollSmooth = false,
   alternateMarkdown,
-  noindex = false
+  noindex = false,
+  preloadFonts = true
 } = Astro.props;
 
 const description = pageDescription || SITE.desc;
@@ -46,6 +52,33 @@ const socialImageURL = new URL(ogImage, Astro.url.origin).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    {
+      preloadFonts && (
+        <>
+          <link
+            rel="preload"
+            href={sansRegularUrl}
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+          <link
+            rel="preload"
+            href={monoRegularUrl}
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+          <link
+            rel="preload"
+            href={monoBoldUrl}
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.jpg" />
     <link rel="canonical" href={canonicalURL} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -115,7 +148,7 @@ const socialImageURL = new URL(ogImage, Astro.url.origin).href;
       )
     }
 
-    <script is:inline src="/toggle-theme.js"></script>
+    <script is:inline set:html={toggleThemeScript} />
     <script is:inline>
       // Global keyboard shortcut for search (Cmd/Ctrl + K)
       document.addEventListener('DOMContentLoaded', function () {

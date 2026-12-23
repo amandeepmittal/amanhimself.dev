@@ -1,16 +1,80 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next Fallback';
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto');
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 99.83%;
+  ascent-override: 98.57%;
+  descent-override: 31.65%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next Fallback';
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+    local('Roboto Bold'), local('Arial');
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 99.87%;
+  ascent-override: 98.53%;
+  descent-override: 31.64%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next Fallback';
+  src:
+    local('Arial Italic'), local('Arial-ItalicMT'),
+    local('Liberation Sans Italic'), local('Roboto Italic'), local('Arial');
+  font-style: italic;
+  font-weight: 400;
+  size-adjust: 99.83%;
+  ascent-override: 98.57%;
+  descent-override: 31.65%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono');
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 105.32%;
+  ascent-override: 93.43%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono Fallback';
+  src:
+    local('Courier New Bold'), local('CourierNewPS-BoldMT'),
+    local('Liberation Mono Bold'), local('Courier New'),
+    local('Liberation Mono');
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 105.32%;
+  ascent-override: 93.43%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 /* Single breakpoint override (v3 `screens: { sm: 640px }` — drop all defaults) */
 @theme {
   --breakpoint-*: initial;
   --breakpoint-sm: 640px;
 
   --font-sans:
-    'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+    'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Fallback',
+    system-ui, sans-serif;
   --font-mono:
-    'Atkinson Hyperlegible Mono', ui-monospace, 'SFMono-Regular', 'Menlo',
-    monospace;
+    'Atkinson Hyperlegible Mono', 'Atkinson Hyperlegible Mono Fallback',
+    ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
 }
 
 /*

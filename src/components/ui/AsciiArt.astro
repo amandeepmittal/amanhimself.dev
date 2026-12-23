@@ -36,7 +36,7 @@ const columns = Math.max(...art.split('\n').map(line => line.length));
     border-radius: 0.5rem;
     background: var(--ascii-bg);
     color: var(--ascii-fg);
-    font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: calc((100cqw - 1.5rem) / var(--columns) / var(--mono-advance));
     line-height: 1.2;
     white-space: pre;
