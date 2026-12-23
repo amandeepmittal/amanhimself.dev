@@ -40,17 +40,17 @@
 @layer base {
   :root,
   [data-theme='light'] {
-    --color-fill: 253, 252, 250;
-    --color-text-base: 31, 29, 26;
-    --color-text-muted: 85, 81, 75;
-    --color-icon: 95, 90, 82;
+    --color-fill: 255, 255, 255;
+    --color-text-base: 24, 24, 27;
+    --color-text-muted: 82, 82, 91;
+    --color-icon: 92, 92, 102;
     --color-display: 234, 88, 12;
     --color-accent: 200, 75, 12;
     --color-accent-on-card: 188, 69, 11;
-    --color-card: 244, 241, 235;
-    --color-card-muted: 235, 231, 223;
-    --color-border: 228, 224, 216;
-    --color-code-bg: 255, 255, 255;
+    --color-card: 244, 244, 245;
+    --color-card-muted: 228, 228, 231;
+    --color-border: 228, 228, 231;
+    --color-code-bg: 250, 250, 250;
   }
   html[data-theme='dark'] {
     --color-fill: 28, 27, 25;
@@ -86,6 +86,9 @@
   #moon-svg,
   html[data-theme='dark'] #sun-svg {
     display: block;
+  }
+  pre:has(code) {
+    background-color: rgb(var(--color-code-bg)) !important;
   }
   html[data-theme='dark'] pre:has(code),
   html[data-theme='dark'] pre:has(code) span {
