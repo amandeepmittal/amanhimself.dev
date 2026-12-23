@@ -5,7 +5,7 @@ export const SITE: Site = {
   author: 'Aman Mittal',
   desc: "I'm Aman Mittal (@amanhimself). Software Developer and Tech Writer. Welcome to my blog!",
   title: 'amanhimself.dev',
-  ogImage: 'astropaper-og.jpg',
+  ogImage: '/og.png',
   lightAndDarkMode: true,
   postPerPage: 100,
   scheduledPostMargin: 15 * 60 * 1000 // 15 minutes
