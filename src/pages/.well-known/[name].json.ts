@@ -36,6 +36,18 @@ const catalog = {
       ]
     ),
     entry(
+      'sitemap',
+      `${SITE.title} sitemap`,
+      'text/markdown',
+      '/sitemap.md',
+      `A Markdown sitemap of the main pages, apps, archive, tags, and blog posts on ${SITE.title} with each page's type, last modified date, and summary. Blog posts link to Markdown files and other pages link to HTML.`,
+      [
+        `What pages exist on ${SITE.title} and when were they last updated?`,
+        `Which apps and slash pages are on ${SITE.title}?`,
+        `What is the full list of blog posts and tags on ${SITE.title}?`
+      ]
+    ),
+    entry(
       'rss',
       `${SITE.title} RSS feed`,
       'application/rss+xml',
