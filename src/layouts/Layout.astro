@@ -48,8 +48,8 @@ const isStandardPngOg =
 
 <!doctype html>
 <html
-  lang=`${LOCALE.lang ?? "en"}`
-  class={`${scrollSmooth && 'scroll-smooth'}`}
+  lang={LOCALE.lang ?? 'en'}
+  class:list={[{ 'scroll-smooth': scrollSmooth }]}
 >
   <head>
     <meta charset="UTF-8" />
@@ -93,15 +93,18 @@ const isStandardPngOg =
     <meta name="author" content={author} />
     <meta name="publisher" content={author} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="llms-txt" href="/llms.txt" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.title}
+      href="/rss.xml"
+    />
     {
       alternateMarkdown && (
         <link rel="alternate" type="text/markdown" href={alternateMarkdown} />
       )
     }
-    <meta
-      name="keywords"
-      content="Aman Mittal, amanhimself, blog, developer, React Native, Expo, Reactjs, tech writer, documentation, technical writer, writer, documentation"
-    />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={pubDatetime ? 'article' : 'website'} />
