@@ -9,6 +9,8 @@ import sansRegularUrl from '@fontsource/atkinson-hyperlegible-next/files/atkinso
 import monoRegularUrl from '@fontsource/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-400-normal.woff2?url';
 import monoBoldUrl from '@fontsource/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-700-normal.woff2?url';
 import toggleThemeScript from '@utils/toggle-theme.js?raw';
+import JsonLd from '@components/JsonLd.astro';
+import { buildGraph, type JsonLdNode } from '@utils/jsonLd';
 import '@styles/base.css';
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -24,6 +26,7 @@ export interface Props {
   alternateMarkdown?: string;
   noindex?: boolean;
   preloadFonts?: boolean;
+  jsonLd?: JsonLdNode[];
 }
 
 const {
@@ -36,7 +39,8 @@ const {
   scrollSmooth = false,
   alternateMarkdown,
   noindex = false,
-  preloadFonts = true
+  preloadFonts = true,
+  jsonLd = []
 } = Astro.props;
 
 const description = pageDescription || SITE.desc;
@@ -170,6 +174,7 @@ const isStandardPngOg =
       )
     }
 
+    <JsonLd data={buildGraph(jsonLd)} />
     <script is:inline set:html={toggleThemeScript} />
     <script is:inline>
       // Global keyboard shortcut for search (Cmd/Ctrl + K)

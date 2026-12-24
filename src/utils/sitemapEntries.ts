@@ -122,6 +122,11 @@ const STATIC_PAGE_META: Record<string, StaticPageMeta> = {
   }
 };
 
+export const staticPageLastmod = (path: string): string | undefined => {
+  const normalized = path.endsWith('/') ? path : `${path}/`;
+  return STATIC_PAGE_META[normalized]?.lastmod;
+};
+
 const absolute = (path: string) => new URL(path, SITE.website).href;
 
 const formatDate = (value: Date | string) =>

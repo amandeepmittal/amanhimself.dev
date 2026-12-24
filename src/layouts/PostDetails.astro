@@ -6,7 +6,6 @@ import Tag from '@components/Tag.astro';
 import Datetime from '@components/Datetime';
 import BackToTopButton from '@components/BackToTopButton.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
-import JsonLd from '@components/JsonLd.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import { slugifyStr } from '@utils/slugify';
 import ShareLinks from '@components/ShareLinks.astro';
@@ -17,6 +16,8 @@ import SupportBox from '@components/SupportBox.astro';
 import getUniqueTags from '@utils/getUniqueTags';
 import { publishedPostFilter } from '@utils/postFilter';
 import { postDescription } from '@utils/postDescription';
+import { breadcrumbListNode } from '@utils/breadcrumbs';
+import { PERSON_ID, WEBSITE_ID } from '@utils/jsonLd';
 
 export interface Props {
   post: CollectionEntry<'blog'>;
@@ -41,10 +42,38 @@ const { Content } = await render(post);
 const ogImageUrl = typeof ogImage === 'string' ? ogImage : ogImage?.src;
 const ogUrl = new URL(
   ogImageUrl ?? `/blog/${post.id}/index.png`,
-  Astro.site ?? Astro.url.origin
+  Astro.site ?? SITE.website
 ).href;
 
 const description = postDescription(post);
+const postUrl = new URL(`/blog/${post.id}/`, SITE.website).href;
+
+const blogPosting = {
+  '@type': 'BlogPosting',
+  '@id': `${postUrl}#article`,
+  headline: title,
+  ...(description && { description }),
+  url: postUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': postUrl
+  },
+  isPartOf: { '@id': WEBSITE_ID },
+  inLanguage: 'en',
+  datePublished: pubDatetime.toISOString(),
+  dateModified: (modDatetime ?? pubDatetime).toISOString(),
+  author:
+    author === SITE.author
+      ? { '@id': PERSON_ID }
+      : {
+          '@type': 'Person',
+          name: author
+        },
+  publisher: { '@id': PERSON_ID },
+  image: ogUrl,
+  keywords: tags,
+  ...(wordCount && { wordCount })
+};
 
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
@@ -54,29 +83,8 @@ const layoutProps = {
   modDatetime,
   ogImage: ogUrl,
   scrollSmooth: true,
-  alternateMarkdown: `/blog/${post.id}.md`
-};
-
-const postUrl = new URL(`/blog/${post.id}/`, SITE.website).href;
-
-const blogPosting = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: title,
-  ...(description && { description }),
-  url: postUrl,
-  mainEntityOfPage: postUrl,
-  datePublished: pubDatetime.toISOString(),
-  dateModified: (modDatetime ?? pubDatetime).toISOString(),
-  author: {
-    '@type': 'Person',
-    '@id': new URL('/about/#person', SITE.website).href,
-    name: author,
-    url: new URL('/about/', SITE.website).href
-  },
-  image: ogUrl,
-  keywords: tags,
-  ...(wordCount && { wordCount })
+  alternateMarkdown: `/blog/${post.id}.md`,
+  jsonLd: [blogPosting, breadcrumbListNode(Astro.url.pathname, title)]
 };
 
 /* ========== Prev/Next Posts ========== */
@@ -101,7 +109,6 @@ const tagCounts = new Map(
   <Header />
 
   <Breadcrumbs current={title} />
-  <JsonLd data={blogPosting} />
   <main id="main-content">
     <h1 transition:name={slugifyStr(title)} class="post-title">{title}</h1>
     <div class="flex flex-wrap items-center gap-x-2 gap-y-1">

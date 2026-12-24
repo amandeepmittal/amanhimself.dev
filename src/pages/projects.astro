@@ -8,6 +8,9 @@ import SlashPagesLink from '@components/SlashPagesLink.astro';
 import Layout from '@layouts/Layout.astro';
 import { fetchGithubRepos } from '@utils/github';
 import type { GithubRepo } from '@utils/github';
+import { breadcrumbListNode } from '@utils/breadcrumbs';
+import { webPageNode } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
 
 const GITHUB_USERNAME = 'amandeepmittal';
 
@@ -48,11 +51,24 @@ const selected = PROJECTS.map(name => byName.get(name)).filter(
   (repo): repo is GithubRepo => Boolean(repo)
 );
 const missing = PROJECTS.filter(name => !byName.has(name));
+const description =
+  'Indie apps and open source projects built by Aman Mittal, including SkillsBar for macOS, RHT: Reading Habit Tracker, Last Time I, and React Native demos.';
+const jsonLd = [
+  webPageNode({
+    type: 'CollectionPage',
+    path: '/projects/',
+    name: 'Projects',
+    description,
+    dateModified: staticPageLastmod('/projects/')
+  }),
+  breadcrumbListNode('/projects/', 'Projects')
+];
 ---
 
 <Layout
   title={`Projects | ${SITE.title}`}
   description="Indie apps and open source projects built by Aman Mittal, including SkillsBar for macOS, RHT: Reading Habit Tracker, Last Time I, and React Native demos."
+  jsonLd={jsonLd}
 >
   <Header activeNav="projects" />
   <Breadcrumbs />

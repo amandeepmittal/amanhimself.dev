@@ -8,6 +8,8 @@ import Footer from '@components/Footer.astro';
 import SearchBar from '@components/Search';
 import getSortedPosts from '@utils/getSortedPosts';
 import { postDescription } from '@utils/postDescription';
+import { breadcrumbListNode } from '@utils/breadcrumbs';
+import { webPageNode } from '@utils/jsonLd';
 
 // Retrieve all posts (drafts included in dev)
 const posts = await getCollection('blog');
@@ -20,12 +22,24 @@ const searchList = sortedPosts.map(post => ({
   data: post.data,
   slug: post.id
 }));
+const description =
+  'Search all blog posts and technical articles published by Aman Mittal on amanhimself.dev by matching titles or descriptions.';
+const jsonLd = [
+  webPageNode({
+    type: 'SearchResultsPage',
+    path: '/search/',
+    name: 'Search',
+    description
+  }),
+  breadcrumbListNode('/search/', 'Search')
+];
 ---
 
 <Layout
   title={`Search | ${SITE.title}`}
-  description="Search all blog posts and technical articles published by Aman Mittal on amanhimself.dev by matching titles or descriptions."
+  description={description}
   noindex
+  jsonLd={jsonLd}
 >
   <Header activeNav="search" />
   <Main pageTitle="Search" pageDesc="Search any article ...">

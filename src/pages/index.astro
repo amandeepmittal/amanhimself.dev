@@ -8,6 +8,8 @@ import AppList from '@components/AppList.astro';
 import Heatmap from '@components/Heatmap.astro';
 import SupportBox from '@components/SupportBox.astro';
 import getBlogListPosts from '@utils/getBlogListPosts';
+import { SITE } from '@config';
+import { PERSON_ID, webPageNode } from '@utils/jsonLd';
 import { APPS } from '@data/apps';
 
 const RECENT_COUNT = 15;
@@ -18,9 +20,27 @@ const year = new Date().getUTCFullYear();
 const publishedDates = recentPosts.map(
   ({ data }) => new Date(data.pubDatetime)
 );
+const latestModDate = recentPosts.length
+  ? new Date(
+      Math.max(
+        ...recentPosts.map(({ data }) =>
+          new Date(data.modDatetime ?? data.pubDatetime).getTime()
+        )
+      )
+    )
+  : undefined;
+const jsonLd = [
+  webPageNode({
+    path: '/',
+    name: SITE.title,
+    description: SITE.desc,
+    dateModified: latestModDate,
+    aboutId: PERSON_ID
+  })
+];
 ---
 
-<Layout>
+<Layout jsonLd={jsonLd}>
   <Header />
   <main id="main-content">
     <section id="hero">

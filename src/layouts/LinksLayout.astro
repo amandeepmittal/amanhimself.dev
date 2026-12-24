@@ -4,6 +4,9 @@ import Breadcrumbs from '@components/Breadcrumbs.astro';
 import Footer from '@components/Footer.astro';
 import Header from '@components/Header.astro';
 import SlashPagesLink from '@components/SlashPagesLink.astro';
+import { breadcrumbListNode } from '@utils/breadcrumbs';
+import { webPageNode } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
 import Layout from './Layout.astro';
 
 export interface Props {
@@ -15,11 +18,23 @@ export interface Props {
 }
 
 const { frontmatter } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const jsonLd = [
+  webPageNode({
+    path: pathname,
+    name: frontmatter.title,
+    description: frontmatter.description,
+    dateModified: staticPageLastmod(pathname)
+  }),
+  breadcrumbListNode(pathname)
+];
 ---
 
 <Layout
   title={`${frontmatter.title} | ${SITE.title}`}
   description={frontmatter.description}
+  jsonLd={jsonLd}
 >
   <Header />
   <Breadcrumbs />

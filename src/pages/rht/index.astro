@@ -1,12 +1,26 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Footer from '@components/Footer.astro';
+import { APP_ENTITIES, webPageNode } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
+
+const jsonLd = [
+  APP_ENTITIES.rht,
+  webPageNode({
+    path: '/rht/',
+    name: 'RHT: Reading Habit Tracker',
+    description: APP_ENTITIES.rht.description,
+    dateModified: staticPageLastmod('/rht/'),
+    mainEntityId: APP_ENTITIES.rht['@id']
+  })
+];
 ---
 
 <Layout
   title="RHT: Reading Habit Tracker"
   description="Build a daily reading habit with one tap a day. Streaks, heatmaps, monthly recaps, and a local-first shelf with no account, on iOS and Android."
   preloadFonts={false}
+  jsonLd={jsonLd}
 >
   <main class="page-wrap">
     <!-- Header -->
