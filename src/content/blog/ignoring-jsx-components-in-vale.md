@@ -9,7 +9,7 @@ tags:
 description: ''
 ---
 
-When using [Vale](<[https://vale.sh/docs](https://vale.sh/docs)>) to prose lint documentation written in MDX, you may face a common challenge where Vale tries to lint the text within JSX components. This can lead to false positives and unnecessary warnings or errors depending on how your Vale rules are configured.
+When using [Vale](https://vale.sh/docs) to prose lint documentation written in MDX, you may face a common challenge where Vale tries to lint the text within JSX components. This can lead to false positives and unnecessary warnings or errors depending on how your Vale rules are configured.
 
 Vale is already "markup" aware, which means it is capable of both applying rules to and ignoring certain sections of your markdown files. In this post, let's explore how you can use custom block-level ignores in your Vale configuration using `BlockIgnores`. This is a pattern I am using while managing documentation at work.
 
@@ -47,7 +47,7 @@ Now, let's take a look at a typical MDX documentation file where a JSX component
 Vale processes this file in three main stages:
 
 - Vale will look for markers indicating special syntax, where it can look for style rules, vocab rules, and so on
-- Then, it applies patterns that can be ignored using [`BlockIgnores`](<[https://vale.sh/docs/keys/blockignores](https://vale.sh/docs/keys/blockignores)>) and [`TokenIgnores`](https://vale.sh/docs/keys/tokenignores)
+- Then, it applies patterns that can be ignored using [`BlockIgnores`](https://vale.sh/docs/keys/blockignores) and [`TokenIgnores`](https://vale.sh/docs/keys/tokenignores)
 - Finally, it applies your defined style rules to the text
 
 Things get interesting when Vale lints the plain text used inside JSX components in MDX files. It may throw a warning or an error (depending on how your Vale styles rules are defined) by flagging the text inside the JSX component.
