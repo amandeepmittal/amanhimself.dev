@@ -3,6 +3,7 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import { SITE } from '@config';
 import postFilter from '@utils/postFilter';
 import { postDescription } from '@utils/postDescription';
+import { cleanMarkdownForAgents } from '@utils/markdownForAgents';
 
 const llmsUrl = new URL('/llms.txt', SITE.website).href;
 
@@ -48,7 +49,7 @@ export const GET: APIRoute = ({ props }) => {
     '---'
   ].join('\n');
 
-  const body = (post.body ?? '').trim();
+  const body = cleanMarkdownForAgents(post.body ?? '', SITE.website);
   const sections = [
     frontmatter,
     `> Site index: fetch ${llmsUrl} for all posts and pages on ${SITE.title}.`,

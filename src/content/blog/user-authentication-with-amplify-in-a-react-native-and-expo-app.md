@@ -228,7 +228,7 @@ This HOC wraps the `App` component. It automatically detects the authentication 
 
 By default, on running `npm` start, you will get the Sign In screen like below.
 
-<img src='https://cdn-images-1.medium.com/max/800/1*cNDW73k-43-FiHndSZ8YKw.png)' alt="Default Amplify Sign In screen with the button disabled" />
+<img src='https://cdn-images-1.medium.com/max/800/1*cNDW73k-43-FiHndSZ8YKw.png' alt="Default Amplify Sign In screen with the button disabled" />
 
 Do notice that right now in the above screen, the Sign In button is disabled since there the input fields are empty. This a too good to for the default flow. If you enter a username followed by a password, it even throws an error like below.
 

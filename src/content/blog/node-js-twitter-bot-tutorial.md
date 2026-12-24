@@ -112,7 +112,7 @@ var retweet = function() {
 
 The other two properties: `result_type` and `lang` are optional. On defining the `result_type: 'recent'` notifies bot to only search for the latest tweets, tweets that have occurred in the time period since our bot has started or it made the last retweet.
 
-[There is a list of parameters provided by the Twitter API](//%20for%20more%20parametes,%20see:%20https://dev.twitter.com/rest/reference/get/search/tweets).
+[There is a list of parameters provided by the Twitter API](https://dev.twitter.com/rest/reference/get/search/tweets).
 
 Our next step is to search for the tweets based on our parameters. For this, we will use `Twitter.get` function provided by `twit` API to GET any of the REST API endpoints. The REST API endpoint is a reference to the T[witter API endpoint](https://dev.twitter.com/docs) we are going to make a call to search for tweets. The `Twitter.get` function accepts three arguments: API endpoint, params object (defined by us) and a callback.
 
