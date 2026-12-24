@@ -1,5 +1,5 @@
 /*
-  Link: </llms.txt>; rel="llms-txt", </sitemap-index.xml>; rel="sitemap"
+  Link: </llms.txt>; rel="llms-txt", </sitemap.xml>; rel="sitemap"
   X-Llms-Txt: /llms.txt
 
 /_astro/*
@@ -7,6 +7,12 @@
 
 /rss.xml
   Content-Type: application/rss+xml; charset=utf-8
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+
+/sitemap.md
+  Content-Type: text/markdown; charset=utf-8
 
 /blog/*.md
   Content-Type: text/markdown; charset=utf-8

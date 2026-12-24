@@ -27,7 +27,7 @@ const robots = [
     ([owner, userAgents]) =>
       `# ${owner}\n${userAgents.map(rulesFor).join('\n')}`
   ),
-  `Sitemap: ${new URL('/sitemap-index.xml', SITE.website).href}\n`
+  `Sitemap: ${new URL('/sitemap.xml', SITE.website).href}\n`
 ].join('\n');
 
 export const GET: APIRoute = () =>
