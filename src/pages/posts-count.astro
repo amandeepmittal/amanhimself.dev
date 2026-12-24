@@ -7,6 +7,8 @@ import Layout from '@layouts/Layout.astro';
 import Main from '@layouts/Main.astro';
 import { publishedPostFilter } from '@utils/postFilter';
 import SlashPagesLink from '@components/SlashPagesLink.astro';
+import { breadcrumbListNode } from '@utils/breadcrumbs';
+import { webPageNode } from '@utils/jsonLd';
 
 const posts = (await getCollection('blog')).filter(publishedPostFilter);
 const totalPosts = posts.length;
@@ -43,11 +45,31 @@ const bars = yearly.map((entry, idx) => {
     color: palette[idx % palette.length]
   };
 });
+const description = `Yearly archive of ${totalPosts} published blog posts on amanhimself.dev, showing how many articles Aman Mittal wrote each year since 2016.`;
+const latestModDate = posts.length
+  ? new Date(
+      Math.max(
+        ...posts.map(post =>
+          new Date(post.data.modDatetime ?? post.data.pubDatetime).getTime()
+        )
+      )
+    )
+  : undefined;
+const jsonLd = [
+  webPageNode({
+    path: '/posts-count/',
+    name: 'Post counts',
+    description,
+    dateModified: latestModDate
+  }),
+  breadcrumbListNode('/posts-count/', 'Post counts')
+];
 ---
 
 <Layout
   title={`Post counts | ${SITE.title}`}
-  description={`Yearly archive of ${totalPosts} published blog posts on amanhimself.dev, showing how many articles Aman Mittal wrote each year since 2016.`}
+  description={description}
+  jsonLd={jsonLd}
 >
   <Header />
   <Main

@@ -1,12 +1,26 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Footer from '@components/Footer.astro';
+import { APP_ENTITIES, webPageNode } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
+
+const jsonLd = [
+  APP_ENTITIES.skillsbar,
+  webPageNode({
+    path: '/skillsbar/',
+    name: 'SkillsBar',
+    description: APP_ENTITIES.skillsbar.description,
+    dateModified: staticPageLastmod('/skillsbar/'),
+    mainEntityId: APP_ENTITIES.skillsbar['@id']
+  })
+];
 ---
 
 <Layout
   title="SkillsBar - Browse Claude Code, Codex, Plugins, Projects, and Collections from the Menu Bar"
   description="Free macOS menu bar app to browse, search, pin, and track Claude Code and Codex skills, plugins, project workspaces, collections, and agents."
   preloadFonts={false}
+  jsonLd={jsonLd}
 >
   <main class="page-wrap">
     <!-- Header -->

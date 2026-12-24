@@ -7,6 +7,8 @@ import Footer from '@components/Footer.astro';
 import Card from '@components/Card';
 import Pagination from '@components/Pagination.astro';
 import { SITE } from '@config';
+import { breadcrumbListNode } from '@utils/breadcrumbs';
+import { webPageNode } from '@utils/jsonLd';
 
 export interface Props {
   currentPage: number;
@@ -15,6 +17,7 @@ export interface Props {
   tag: string;
   tagName: string;
   totalPosts?: number;
+  latestModDate?: Date;
 }
 
 const {
@@ -23,18 +26,39 @@ const {
   paginatedPosts,
   tag,
   tagName,
-  totalPosts = paginatedPosts.length
+  totalPosts = paginatedPosts.length,
+  latestModDate
 } = Astro.props;
 const pageSuffix = currentPage > 1 ? `, page ${currentPage}` : '';
 const postLabel = totalPosts === 1 ? 'post' : 'posts';
 const pageDetail =
   currentPage > 1 ? ` (page ${currentPage} of ${totalPages})` : '';
 const tagDescription = `Browse ${totalPosts} ${postLabel} tagged "${tagName}" on amanhimself.dev${pageDetail}. Technical guides, engineering notes, and articles written by Aman Mittal.`;
+const fallbackLatest = paginatedPosts.length
+  ? new Date(
+      Math.max(
+        ...paginatedPosts.map(post =>
+          new Date(post.data.modDatetime ?? post.data.pubDatetime).getTime()
+        )
+      )
+    )
+  : undefined;
+const jsonLd = [
+  webPageNode({
+    type: 'CollectionPage',
+    path: Astro.url.pathname,
+    name: `Tag: ${tagName}${pageSuffix}`,
+    description: tagDescription,
+    dateModified: latestModDate ?? fallbackLatest
+  }),
+  breadcrumbListNode(Astro.url.pathname)
+];
 ---
 
 <Layout
   title={`Tag: ${tagName}${pageSuffix} | ${SITE.title}`}
   description={tagDescription}
+  jsonLd={jsonLd}
 >
   <Header />
   <Main

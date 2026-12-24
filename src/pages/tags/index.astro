@@ -8,16 +8,39 @@ import Tag from '@components/Tag.astro';
 import getUniqueTags from '@utils/getUniqueTags';
 import { SITE } from '@config';
 import { publishedPostFilter } from '@utils/postFilter';
+import { breadcrumbListNode } from '@utils/breadcrumbs';
+import { webPageNode } from '@utils/jsonLd';
 
 const posts = await getCollection('blog');
 const publishedPosts = posts.filter(publishedPostFilter);
 
 let tags = getUniqueTags(publishedPosts);
+const description = `Browse all ${tags.length} topic tags across ${publishedPosts.length} blog posts on amanhimself.dev, from React Native, Expo, and TypeScript to AI agents and writing.`;
+const latestModDate = publishedPosts.length
+  ? new Date(
+      Math.max(
+        ...publishedPosts.map(post =>
+          new Date(post.data.modDatetime ?? post.data.pubDatetime).getTime()
+        )
+      )
+    )
+  : undefined;
+const jsonLd = [
+  webPageNode({
+    type: 'CollectionPage',
+    path: '/tags/',
+    name: 'Tags',
+    description,
+    dateModified: latestModDate
+  }),
+  breadcrumbListNode('/tags/')
+];
 ---
 
 <Layout
   title={`Tags | ${SITE.title}`}
-  description={`Browse all ${tags.length} topic tags across ${publishedPosts.length} blog posts on amanhimself.dev, from React Native, Expo, and TypeScript to AI agents and writing.`}
+  description={description}
+  jsonLd={jsonLd}
 >
   <Header />
   <Main pageTitle="Tags" pageDesc="All the tags used in posts.">

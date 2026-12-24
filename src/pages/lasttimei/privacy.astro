@@ -1,12 +1,27 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Footer from '@components/Footer.astro';
+import { APP_ENTITIES, webPageNode } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
+
+const jsonLd = [
+  APP_ENTITIES.lasttimei,
+  webPageNode({
+    path: '/lasttimei/privacy/',
+    name: 'Privacy Policy | Last Time I',
+    description:
+      'Privacy policy for the Last Time I mobile app. All tracked tasks and history stay locally on your device with no accounts or data collection.',
+    dateModified: staticPageLastmod('/lasttimei/privacy/'),
+    aboutId: APP_ENTITIES.lasttimei['@id']
+  })
+];
 ---
 
 <Layout
   title="Privacy Policy | Last Time I"
   description="Privacy policy for the Last Time I mobile app. All tracked tasks and history stay locally on your device with no accounts or data collection."
   preloadFonts={false}
+  jsonLd={jsonLd}
 >
   <main class="page-wrap">
     <a href="/lasttimei" class="back-link">&larr; Back to Last Time I</a>

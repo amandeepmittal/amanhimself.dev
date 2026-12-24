@@ -1,12 +1,27 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Footer from '@components/Footer.astro';
+import { APP_ENTITIES, webPageNode } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
+
+const jsonLd = [
+  APP_ENTITIES.rht,
+  webPageNode({
+    path: '/rht/privacy/',
+    name: 'Privacy Policy | RHT: Reading Habit Tracker',
+    description:
+      'Privacy policy for RHT: Reading Habit Tracker. Your reading data stays on your device with no accounts, analytics, ads, or tracking.',
+    dateModified: staticPageLastmod('/rht/privacy/'),
+    aboutId: APP_ENTITIES.rht['@id']
+  })
+];
 ---
 
 <Layout
   title="Privacy Policy | RHT: Reading Habit Tracker"
   description="Privacy policy for RHT: Reading Habit Tracker. Your reading data stays on your device with no accounts, analytics, ads, or tracking."
   preloadFonts={false}
+  jsonLd={jsonLd}
 >
   <main class="page-wrap">
     <a href="/rht" class="back-link">&larr; Back to RHT</a>

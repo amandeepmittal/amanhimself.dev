@@ -11,7 +11,10 @@ import { getCollection } from 'astro:content';
 import getUniqueTags from '@utils/getUniqueTags';
 import Tag from '@components/Tag.astro';
 import getPostsWithRT from '@utils/getPostsWithRT';
+import getBlogListPosts from '@utils/getBlogListPosts';
 import { publishedPostFilter } from '@utils/postFilter';
+import { breadcrumbListNode } from '@utils/breadcrumbs';
+import { webPageNode } from '@utils/jsonLd';
 import blogStats from '@data/blogStats.json';
 
 export interface Props {
@@ -31,11 +34,32 @@ const blogDescription =
   currentPage > 1
     ? `Page ${currentPage} of ${totalPages} in the amanhimself.dev blog archive (${totalPostsCount} posts). Articles on code, docs, Expo, React Native, and AI by Aman Mittal.`
     : `Archive of ${totalPostsCount} posts by Aman Mittal on amanhimself.dev covering Expo, React Native, technical writing, docs-as-code, and AI workflows.`;
+const blogListPosts = getBlogListPosts(posts);
+const latestDate = blogListPosts.length
+  ? new Date(
+      Math.max(
+        ...blogListPosts.map(post =>
+          new Date(post.data.modDatetime ?? post.data.pubDatetime).getTime()
+        )
+      )
+    )
+  : undefined;
+const jsonLd = [
+  webPageNode({
+    type: 'CollectionPage',
+    path: Astro.url.pathname,
+    name: `Blog${pageSuffix}`,
+    description: blogDescription,
+    dateModified: latestDate
+  }),
+  breadcrumbListNode(Astro.url.pathname)
+];
 ---
 
 <Layout
   title={`Blog${pageSuffix} | ${SITE.title}`}
   description={blogDescription}
+  jsonLd={jsonLd}
 >
   <Header activeNav="blog" />
   <Main

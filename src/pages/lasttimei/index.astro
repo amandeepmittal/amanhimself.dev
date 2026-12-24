@@ -1,12 +1,26 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Footer from '@components/Footer.astro';
+import { APP_ENTITIES, webPageNode } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
+
+const jsonLd = [
+  APP_ENTITIES.lasttimei,
+  webPageNode({
+    path: '/lasttimei/',
+    name: 'Last Time I',
+    description: APP_ENTITIES.lasttimei.description,
+    dateModified: staticPageLastmod('/lasttimei/'),
+    mainEntityId: APP_ENTITIES.lasttimei['@id']
+  })
+];
 ---
 
 <Layout
   title="Last Time I | Track What Matters"
   description="Track when you last did important tasks. A simple app for iOS and Android for remembering the things you tend to forget."
   preloadFonts={false}
+  jsonLd={jsonLd}
 >
   <main class="page-wrap">
     <!-- Header -->

@@ -42,6 +42,21 @@ const pagination = getPagination({
   posts: postsByTag,
   page
 });
+const latestModDate = postsByTag.length
+  ? new Date(
+      Math.max(
+        ...postsByTag.map(post =>
+          new Date(post.data.modDatetime ?? post.data.pubDatetime).getTime()
+        )
+      )
+    )
+  : undefined;
 ---
 
-<TagPosts {...pagination} {tag} {tagName} totalPosts={postsByTag.length} />
+<TagPosts
+  {...pagination}
+  {tag}
+  {tagName}
+  totalPosts={postsByTag.length}
+  latestModDate={latestModDate}
+/>

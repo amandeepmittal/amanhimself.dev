@@ -1,12 +1,84 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Footer from '@components/Footer.astro';
+import { APP_ENTITIES, faqPageNode, type FaqEntry } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
+
+interface SupportFaq {
+  question: string;
+  answer: string;
+  items?: { label: string; text: string }[];
+}
+
+const FAQS: SupportFaq[] = [
+  {
+    question: 'How do I add a new item to track?',
+    answer:
+      'Tap the "+" button in the top right corner of the home screen. Enter a name for your task and select a category, then tap "Add Item".'
+  },
+  {
+    question: 'How do reminders work?',
+    answer:
+      'Open any item and scroll to the "Reminder" section. Choose how many days you want to wait before being reminded. You\'ll receive a notification if you haven\'t marked the item as done within that time period.'
+  },
+  {
+    question: 'What do the colors mean?',
+    answer: "Colors indicate how long it's been since you completed a task:",
+    items: [
+      { label: 'Green', text: 'Done within the last 7 days' },
+      { label: 'Yellow', text: 'Done 7-30 days ago' },
+      { label: 'Orange', text: 'Done 30-90 days ago' },
+      { label: 'Red', text: 'Done over 90 days ago or never' }
+    ]
+  },
+  {
+    question: 'Where is my data stored?',
+    answer:
+      'All your data is stored locally on your device. Nothing is sent to any server. If you delete the app, your data will be deleted as well.'
+  },
+  {
+    question: 'Does this app require an internet connection?',
+    answer:
+      'No. Last Time I works completely offline. There are no accounts, no cloud sync, and no servers. Everything runs on your device, so you can use the app anywhere, anytime.'
+  },
+  {
+    question: 'How do I delete an item?',
+    answer:
+      'Open the item you want to delete and tap the "Delete" button at the bottom of the screen.'
+  },
+  {
+    question: 'Can I recover deleted items?',
+    answer:
+      'No, deleted items cannot be recovered. Please be careful when deleting items.'
+  }
+];
+
+const faqSchemaItems: FaqEntry[] = FAQS.map(faq => ({
+  question: faq.question,
+  answer: faq.items
+    ? `${faq.answer} ${faq.items.map(item => `${item.label}: ${item.text}`).join('; ')}.`
+    : faq.answer
+}));
+
+const jsonLd = [
+  APP_ENTITIES.lasttimei,
+  faqPageNode({
+    path: '/lasttimei/support/',
+    name: 'Support | Last Time I',
+    description:
+      'Support and frequently asked questions for the Last Time I mobile app on iOS and Android, covering adding tasks, reminders, color codes, and local storage.',
+    dateModified: staticPageLastmod('/lasttimei/support/'),
+    aboutId: APP_ENTITIES.lasttimei['@id'],
+    faqs: faqSchemaItems
+  })
+];
 ---
 
 <Layout
   title="Support | Last Time I"
   description="Support and frequently asked questions for the Last Time I mobile app on iOS and Android, covering adding tasks, reminders, color codes, and local storage."
   preloadFonts={false}
+  jsonLd={jsonLd}
 >
   <main class="page-wrap">
     <a href="/lasttimei" class="back-link">&larr; Back to Last Time I</a>
@@ -16,66 +88,23 @@ import Footer from '@components/Footer.astro';
 
     <h2>Frequently Asked Questions</h2>
 
-    <div class="faq-item">
-      <h3>How do I add a new item to track?</h3>
-      <p>
-        Tap the "+" button in the top right corner of the home screen. Enter a
-        name for your task and select a category, then tap "Add Item".
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>How do reminders work?</h3>
-      <p>
-        Open any item and scroll to the "Reminder" section. Choose how many days
-        you want to wait before being reminded. You'll receive a notification if
-        you haven't marked the item as done within that time period.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>What do the colors mean?</h3>
-      <p>Colors indicate how long it's been since you completed a task:</p>
-      <ul>
-        <li><strong>Green:</strong> Done within the last 7 days</li>
-        <li><strong>Yellow:</strong> Done 7-30 days ago</li>
-        <li><strong>Orange:</strong> Done 30-90 days ago</li>
-        <li><strong>Red:</strong> Done over 90 days ago or never</li>
-      </ul>
-    </div>
-
-    <div class="faq-item">
-      <h3>Where is my data stored?</h3>
-      <p>
-        All your data is stored locally on your device. Nothing is sent to any
-        server. If you delete the app, your data will be deleted as well.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Does this app require an internet connection?</h3>
-      <p>
-        No. Last Time I works completely offline. There are no accounts, no
-        cloud sync, and no servers. Everything runs on your device, so you can
-        use the app anywhere, anytime.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>How do I delete an item?</h3>
-      <p>
-        Open the item you want to delete and tap the "Delete" button at the
-        bottom of the screen.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Can I recover deleted items?</h3>
-      <p>
-        No, deleted items cannot be recovered. Please be careful when deleting
-        items.
-      </p>
-    </div>
+    {
+      FAQS.map(faq => (
+        <div class="faq-item">
+          <h3>{faq.question}</h3>
+          <p>{faq.answer}</p>
+          {faq.items && (
+            <ul>
+              {faq.items.map(item => (
+                <li>
+                  <strong>{item.label}:</strong> {item.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))
+    }
 
     <h2>Contact</h2>
     <p>

@@ -1,12 +1,66 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Footer from '@components/Footer.astro';
+import { APP_ENTITIES, faqPageNode, type FaqEntry } from '@utils/jsonLd';
+import { staticPageLastmod } from '@utils/sitemapEntries';
+
+const FAQS: FaqEntry[] = [
+  {
+    question: 'How do I log my reading?',
+    answer:
+      'Tap "I read today" on the Today screen. That\'s the whole loop: one tap per day. Your streak, heatmap, and stats update from there.'
+  },
+  {
+    question: 'I forgot to log a day. Can I fix it?',
+    answer:
+      'Yes. Go to Activity, switch to Month, and tap any past day to mark it as read. Tap a marked day to remove it. Your history is always yours to edit.'
+  },
+  {
+    question: 'What are monthly recaps?',
+    answer:
+      'At the start of each month, RHT shows a recap of the month that ended: days read, longest run, and books finished. Past recaps stay available forever via "View recap" on each month card in Activity.'
+  },
+  {
+    question: 'How do I add books?',
+    answer:
+      'Use the Search tab to find books via Open Library (this needs an internet connection), then add them to your shelf. Everything else about your shelf works offline.'
+  },
+  {
+    question: 'Where is my data stored?',
+    answer:
+      'All your reading data is stored locally on your device. There is no account and no cloud sync. You can export everything as a JSON file from Settings, and deleting the app deletes your data.'
+  },
+  {
+    question: 'Does the app work offline?',
+    answer:
+      'Yes. Logging, streaks, heatmaps, recaps, and your shelf all work offline. Only book search and cover images need a connection.'
+  },
+  {
+    question: 'How do app updates work?',
+    answer:
+      'Bug fixes arrive automatically. You can also pull the latest fixes yourself: Settings, then "Get the latest bug fixes".'
+  }
+];
+
+const jsonLd = [
+  APP_ENTITIES.rht,
+  faqPageNode({
+    path: '/rht/support/',
+    name: 'Support | RHT: Reading Habit Tracker',
+    description:
+      'Support and frequently asked questions for RHT: Reading Habit Tracker on iOS and Android, covering daily logging, recaps, offline use, and JSON export.',
+    dateModified: staticPageLastmod('/rht/support/'),
+    aboutId: APP_ENTITIES.rht['@id'],
+    faqs: FAQS
+  })
+];
 ---
 
 <Layout
   title="Support | RHT: Reading Habit Tracker"
   description="Support and frequently asked questions for RHT: Reading Habit Tracker on iOS and Android, covering daily logging, recaps, offline use, and JSON export."
   preloadFonts={false}
+  jsonLd={jsonLd}
 >
   <main class="page-wrap">
     <a href="/rht" class="back-link">&larr; Back to RHT</a>
@@ -16,65 +70,14 @@ import Footer from '@components/Footer.astro';
 
     <h2>Frequently Asked Questions</h2>
 
-    <div class="faq-item">
-      <h3>How do I log my reading?</h3>
-      <p>
-        Tap "I read today" on the Today screen. That's the whole loop: one tap
-        per day. Your streak, heatmap, and stats update from there.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>I forgot to log a day. Can I fix it?</h3>
-      <p>
-        Yes. Go to Activity, switch to Month, and tap any past day to mark it as
-        read. Tap a marked day to remove it. Your history is always yours to
-        edit.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>What are monthly recaps?</h3>
-      <p>
-        At the start of each month, RHT shows a recap of the month that ended:
-        days read, longest run, and books finished. Past recaps stay available
-        forever via "View recap" on each month card in Activity.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>How do I add books?</h3>
-      <p>
-        Use the Search tab to find books via Open Library (this needs an
-        internet connection), then add them to your shelf. Everything else about
-        your shelf works offline.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Where is my data stored?</h3>
-      <p>
-        All your reading data is stored locally on your device. There is no
-        account and no cloud sync. You can export everything as a JSON file from
-        Settings, and deleting the app deletes your data.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Does the app work offline?</h3>
-      <p>
-        Yes. Logging, streaks, heatmaps, recaps, and your shelf all work
-        offline. Only book search and cover images need a connection.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>How do app updates work?</h3>
-      <p>
-        Bug fixes arrive automatically. You can also pull the latest fixes
-        yourself: Settings, then "Get the latest bug fixes".
-      </p>
-    </div>
+    {
+      FAQS.map(faq => (
+        <div class="faq-item">
+          <h3>{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </div>
+      ))
+    }
 
     <h2>Contact</h2>
     <p>
