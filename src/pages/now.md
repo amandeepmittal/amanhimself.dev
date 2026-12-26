@@ -1,22 +1,22 @@
 ---
 layout: ../layouts/GenericLayout.astro
 title: 'Now'
-description: 'What Aman Mittal is focused on right now: Expo documentation, docs-as-code workflows, technical writing, developer education, reading, and daily gear.'
+description: 'What Aman Mittal is focused on right now: agentic docs-as-code workflows, technical writing, developer education, reading, and daily gear.'
 showSlashLink: true
 ---
 
-_Last Update: August 10, 2026_
+_Last Update: December 26, 2026_
 
 ## What I am doing now?
 
-- Working on [Expo documentation](https://docs.expo.dev) as a full-time independent contractor.
-- Focused on docs-as-code workflows and developer education.
-- Thinking more deliberately about the craft of technical writing. What makes documentation genuinely useful, how docs-as-code workflows should work, and how AI is changing the way we write and maintain docs.
+- Working on [Expo documentation](https://docs.expo.dev) as a full-time contractor.
+- Focused on agentic docs-as-code workflows and developer education.
+- Thinking more deliberately about the craft of technical writing. What makes documentation genuinely useful, how docs-as-code workflows should work, and how AI is changing the way we write, maintain, and automate docs.
 - 📚 Reading: Check out my [Goodreads](https://www.goodreads.com/author/show/17657541.Aman_Mittal)
 
 ## What I care about
 
-Developer documentation that respects the reader. API references that are accurate and navigable. SDK guides that meet developers where they are. Docs-as-code pipelines that make content maintainable. I believe documentation is product work, not an afterthought.
+Developer documentation that respects various readers. API references that are accurate and navigable. SDK guides that meet developers where they are. Docs-as-code pipelines that make content maintainable. I believe documentation is product work, not an afterthought.
 
 ## What I am using?
 
