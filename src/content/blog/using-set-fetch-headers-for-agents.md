@@ -30,7 +30,7 @@ curl -H 'Accept: text/markdown' https://docs.expo.dev/router/advanced/tabs/
 
 All three endpoints return `200` status with `Content-Type: text/markdown; charset=utf-8` header. The first two endpoints are direct links to the markdown file, while the last one is a link to the page with a header that tells the server to return markdown content.
 
-In this scenario, when a page is missing it will also return the correct status. A missing `.md` URL returns `404` status with `Content-Type: text/markdown; charset=utf-8` header. It does return a `200` status with an error page in the body. If you use tools like Google Search Console and Core Web Vitals, you might have an error called "Soft 404" reported for your site. This happens because when a `200` status returns an error message in the body. Agents and crawlers cannot distinguish between a soft 404 or a real page.
+In this scenario, when a page is missing it will also return the correct status. A missing `.md` URL returns `404` status with `Content-Type: text/markdown; charset=utf-8` header. It does not return a `200` status with an error page in the body. If you use tools like Google Search Console and Core Web Vitals, you might have an error called "Soft 404" reported for your site. This happens because when a `200` status returns an error message in the body. Agents and crawlers cannot distinguish between a soft 404 or a real page.
 
 ## Redirects are useful for humans but might confuse agents
 
@@ -140,6 +140,7 @@ A test that uses `fetch` always gets the `404`, so it can never test the redirec
 function navigateAsync(path: string, headers: http.OutgoingHttpHeaders = {}) {
   return new Promise<http.IncomingMessage>((resolve, reject) => {
     http
+      .get(
         `${BASE_URL}${path}`,
         {
           headers: {
