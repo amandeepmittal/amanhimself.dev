@@ -35,6 +35,22 @@ type StaticPageMeta = {
 const EXCLUDED_ROUTES = new Set(['/404/', '/search/', '/posts-count/']);
 const PROGRAMMATIC_ROUTES = new Set(['/', '/blog/', '/tags/']);
 
+const visibleLastUpdate = (file: string) => {
+  const source = readFileSync(resolve(process.cwd(), file), 'utf8');
+  const visibleDate = source.match(/^_Last Update: (.+)_\s*$/m)?.[1];
+  const date = new Date(`${visibleDate} UTC`);
+  const expectedDate = date.toLocaleDateString('en-US', {
+    dateStyle: 'long',
+    timeZone: 'UTC'
+  });
+  if (visibleDate !== expectedDate) {
+    throw new Error(
+      `${file} needs a line with a valid date in this format: _Last Update: December 26, 2026_`
+    );
+  }
+  return formatDate(date);
+};
+
 const STATIC_PAGE_META: Record<string, StaticPageMeta> = {
   '/about/': {
     title: 'About',
@@ -46,7 +62,9 @@ const STATIC_PAGE_META: Record<string, StaticPageMeta> = {
     title: 'Now',
     section: 'Main pages',
     type: 'Page',
-    lastmod: '2026-12-26'
+    get lastmod() {
+      return visibleLastUpdate('src/pages/now.md');
+    }
   },
   '/ai/': {
     title: 'AI',
@@ -257,10 +275,7 @@ const discoverStaticEntries = (): {
       );
     }
 
-    const frontmatterLastmod = isMarkdown
-      ? extractFrontmatterField(source, 'lastmod')
-      : undefined;
-    const lastmod = frontmatterLastmod ?? meta.lastmod;
+    const { lastmod } = meta;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) {
       throw new Error(`Invalid lastmod "${lastmod}" for ${route}.`);
     }
