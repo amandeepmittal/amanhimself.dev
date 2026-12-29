@@ -195,7 +195,7 @@ git config --global init.defaultBranch main
 - Enable colors in command output:
 
 ```shell
-git config --global color.uni auto
+git config --global color.ui auto
 ```
 
 - Set up real name and email:

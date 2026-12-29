@@ -24,6 +24,8 @@ To import the `NativeTabs` API, all you need is to add the following where you a
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 ```
 
+In SDK 58 and later, import `NativeTabs` from `expo-router/native-tabs` instead.
+
 ## Tabs are a route group in Expo Router
 
 Expo Router follows file-based navigation system to allow you to add and/or remove new routes from the app. These routes are defined inside `src/app/(tabs)/` directory.
