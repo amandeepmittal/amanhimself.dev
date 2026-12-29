@@ -11,6 +11,7 @@ import monoBoldUrl from '@fontsource/atkinson-hyperlegible-mono/files/atkinson-h
 import toggleThemeScript from '@utils/toggle-theme.js?raw';
 import JsonLd from '@components/JsonLd.astro';
 import { buildGraph, type JsonLdNode } from '@utils/jsonLd';
+import { staticPageMarkdownPath } from '@utils/sitemapEntries';
 import '@styles/base.css';
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -37,7 +38,7 @@ const {
   pubDatetime,
   modDatetime,
   scrollSmooth = false,
-  alternateMarkdown,
+  alternateMarkdown = staticPageMarkdownPath(Astro.url.pathname),
   noindex = false,
   preloadFonts = true,
   jsonLd = []

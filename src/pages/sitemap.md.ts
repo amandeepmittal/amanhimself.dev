@@ -34,7 +34,7 @@ export const GET: APIRoute = async () => {
     return [`## ${section}`, '', ...items.map(formatEntry)].join('\n');
   });
 
-  const intro = `A page index for agents with each page's type, last modified date, and summary. Blog posts link to their Markdown (\`.md\`) files, and other pages link to HTML. See [llms.txt](${absolute('/llms.txt')}) for a shorter overview or [sitemap.xml](${absolute('/sitemap.xml')}) for the XML sitemap.`;
+  const intro = `A page index for agents with each page's type, last modified date, and summary. Main pages, apps, and blog posts link to their Markdown (\`.md\`) files. Blog archive and tag pages link to HTML. See [llms.txt](${absolute('/llms.txt')}) for a shorter overview or [sitemap.xml](${absolute('/sitemap.xml')}) for the XML sitemap.`;
 
   const body = [
     `# ${SITE.title} sitemap`,

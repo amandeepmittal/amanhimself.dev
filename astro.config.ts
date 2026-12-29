@@ -3,6 +3,7 @@ import { unified } from '@astrojs/markdown-remark';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import { SITE } from './src/config';
+import pageMarkdown from './src/integrations/pageMarkdown';
 import { remarkReadingTime } from './src/utils/remark-reading-time';
 import { codeBlockChrome } from './src/utils/code-block';
 
@@ -12,7 +13,7 @@ export default defineConfig({
   // Astro 7 defaults: compressHTML switched to 'jsx' (strips spaces between
   // inline elements) and markdown moved off remark. Keep the v6 behavior.
   compressHTML: true,
-  integrations: [react()],
+  integrations: [react(), pageMarkdown()],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkReadingTime]
