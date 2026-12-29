@@ -8,6 +8,7 @@ import getPageNumbers from './getPageNumbers';
 import getPostsByTag from './getPostsByTag';
 import getSortedPosts from './getSortedPosts';
 import getUniqueTags from './getUniqueTags';
+import isIndexedTag from './isIndexedTag';
 import { postDescription } from './postDescription';
 import { publishedPostFilter } from './postFilter';
 
@@ -350,6 +351,8 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
 
   const tagEntries: SitemapEntry[] = tags.flatMap(({ tag, tagName }) => {
     const tagPosts: CollectionEntry<'blog'>[] = getPostsByTag(allPosts, tag);
+    if (!isIndexedTag(tagPosts.length)) return [];
+
     const tagPages = getPageNumbers(tagPosts.length);
     const totalTagPages = tagPages.length;
     const tagLastmod = latestPostDate(tagPosts, latestLocalPostDate);
