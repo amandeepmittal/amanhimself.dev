@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { SITE, SOCIALS } from '@config';
 import getSortedPosts from '@utils/getSortedPosts';
+import { getSitemapEntries } from '@utils/sitemapEntries';
 
 const absolute = (path: string) => new URL(path, SITE.website).href;
 
@@ -11,12 +12,7 @@ const postLine = (post: CollectionEntry<'blog'>) => {
   return description ? `${link}: ${description}` : link;
 };
 
-const pages = [
-  ['About', '/about/'],
-  ['Now', '/now/'],
-  ['AI', '/ai/'],
-  ['Projects', '/projects/']
-];
+const PAGE_TYPES = new Set(['Page', 'App']);
 
 const socials = SOCIALS.filter(
   social => social.active && !social.href.startsWith('mailto:')
@@ -24,6 +20,9 @@ const socials = SOCIALS.filter(
 
 export const GET: APIRoute = async () => {
   const posts = getSortedPosts(await getCollection('blog'));
+  const pages = (await getSitemapEntries()).filter(({ type }) =>
+    PAGE_TYPES.has(type)
+  );
   const body = [
     `# ${SITE.title}`,
     '',
@@ -35,7 +34,9 @@ export const GET: APIRoute = async () => {
     '',
     '## Pages',
     '',
-    ...pages.map(([name, path]) => `- [${name}](${absolute(path)})`),
+    ...pages.map(
+      ({ title, mdUrl, summary }) => `- [${title}](${mdUrl}): ${summary}`
+    ),
     '',
     '## Links',
     '',

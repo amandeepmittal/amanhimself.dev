@@ -1,4 +1,4 @@
-import { SITE } from '@config';
+import { SITE } from '../config';
 
 interface Chunk {
   fenced: boolean;

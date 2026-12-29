@@ -46,7 +46,7 @@ const STATIC_PAGE_META: Record<string, StaticPageMeta> = {
     title: 'Now',
     section: 'Main pages',
     type: 'Page',
-    lastmod: '2026-08-10'
+    lastmod: '2026-12-26'
   },
   '/ai/': {
     title: 'AI',
@@ -122,9 +122,18 @@ const STATIC_PAGE_META: Record<string, StaticPageMeta> = {
   }
 };
 
-export const staticPageLastmod = (path: string): string | undefined => {
-  const normalized = path.endsWith('/') ? path : `${path}/`;
-  return STATIC_PAGE_META[normalized]?.lastmod;
+const withTrailingSlash = (path: string) =>
+  path.endsWith('/') ? path : `${path}/`;
+
+export const staticPageLastmod = (path: string): string | undefined =>
+  STATIC_PAGE_META[withTrailingSlash(path)]?.lastmod;
+
+export const staticPageMarkdownPath = (path: string): string | undefined => {
+  const route = withTrailingSlash(path);
+  if (route === '/') return '/index.md';
+  return Object.hasOwn(STATIC_PAGE_META, route)
+    ? `${route.slice(0, -1)}.md`
+    : undefined;
 };
 
 const absolute = (path: string) => new URL(path, SITE.website).href;
@@ -263,6 +272,7 @@ const discoverStaticEntries = (): {
     const entry: SitemapEntry = {
       path: route,
       url: absolute(route),
+      mdUrl: absolute(staticPageMarkdownPath(route)!),
       title,
       section: meta.section,
       type: meta.type,
@@ -294,6 +304,7 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   const homeEntry: SitemapEntry = {
     path: '/',
     url: absolute('/'),
+    mdUrl: absolute(staticPageMarkdownPath('/')!),
     title: 'Home',
     section: 'Main pages',
     type: 'Home',
