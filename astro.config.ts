@@ -13,6 +13,9 @@ export default defineConfig({
   // Astro 7 defaults: compressHTML switched to 'jsx' (strips spaces between
   // inline elements) and markdown moved off remark. Keep the v6 behavior.
   compressHTML: true,
+  build: {
+    inlineStylesheets: 'always'
+  },
   integrations: [react(), pageMarkdown()],
   markdown: {
     processor: unified({
