@@ -75,8 +75,11 @@ const blogPosting = {
   ...(wordCount && { wordCount })
 };
 
+const MAX_TITLE_LENGTH = 70;
+const titleWithSite = `${title} | ${SITE.title}`;
+
 const layoutProps = {
-  title: `${title} | ${SITE.title}`,
+  title: titleWithSite.length > MAX_TITLE_LENGTH ? title : titleWithSite,
   author,
   description,
   pubDatetime,
