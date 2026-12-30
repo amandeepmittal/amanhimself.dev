@@ -5,6 +5,10 @@
 dist/
 .jampack
 
+# cloudflare
+.wrangler/
+.dev.vars*
+
 # astro dev server state
 .astro/
 

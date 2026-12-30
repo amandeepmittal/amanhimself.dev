@@ -6,7 +6,7 @@ import globals from 'globals';
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   {
-    ignores: ['.astro/**', 'dist/**', 'node_modules/**']
+    ignores: ['.astro/**', '.wrangler/**', 'dist/**', 'node_modules/**']
   },
   {
     ...js.configs.recommended,
