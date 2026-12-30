@@ -7,7 +7,22 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/*", "!/_astro/*", "!/images/*"]
+    "run_worker_first": [
+      "/*",
+      "!/_astro/*",
+      "!/images/*",
+      "!/*.webp",
+      "!/*.png",
+      "!/*.jpg",
+      "!/*.jpeg",
+      "!/*.gif",
+      "!/*.svg",
+      "!/*.ico",
+      "!/*.xml",
+      "!/*.txt",
+      "!/*.json",
+      "!/*.html"
+    ]
   },
   "previews": {}
 }
