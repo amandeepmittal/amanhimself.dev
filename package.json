@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && jampack ./dist",
+    "build": "astro build && jampack ./dist --cache_folder node_modules/.astro/jampack",
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
