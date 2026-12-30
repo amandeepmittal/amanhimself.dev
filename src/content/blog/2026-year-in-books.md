@@ -2,6 +2,7 @@
 title: 2026 year in books
 author: Aman Mittal
 pubDatetime: 2026-12-26T00:00:01Z
+modDatetime: 2026-12-30T00:00:01Z
 slug: 2026-year-in-books
 draft: false
 tags:
@@ -25,8 +26,8 @@ I have already shared my half-yearly book recommendations in [2026 - half year i
 
 The following stats are provided by Goodreads on my account:
 
-- Total books read: 42
-- Pages read: 13,117
+- Total books read: 43
+- Pages read: 13,421
 - Longest book: Oathbringer by Brandon Sanderson
 - Most shelved: The Way of Kings by Brandon Sanderson
 - My average rating: 3.9
