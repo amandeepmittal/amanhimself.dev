@@ -298,7 +298,7 @@ In the above configuration, `--extension` is important. It's a special argument 
 
 Back to the original query: open amanhimself.dev, click search, search for week notes 01, and open result. To run this, you need to run `codex` first and then run the query.
 
-<img src="/images/codex-cli/cc16.gif" alt="Playwright MCP letting Codex search the blog and open the result" />
+<img src="/images/codex-cli/cc16.gif" width="1472" height="841" alt="Playwright MCP letting Codex search the blog and open the result" />
 
 ### Install Playwright MCP Bridge extension
 
