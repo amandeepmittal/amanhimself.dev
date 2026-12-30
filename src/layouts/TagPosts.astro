@@ -8,6 +8,7 @@ import Card from '@components/Card';
 import Pagination from '@components/Pagination.astro';
 import { SITE } from '@config';
 import { breadcrumbListNode } from '@utils/breadcrumbs';
+import isIndexedTag from '@utils/isIndexedTag';
 import { webPageNode } from '@utils/jsonLd';
 
 export interface Props {
@@ -58,6 +59,7 @@ const jsonLd = [
 <Layout
   title={`Tag: ${tagName}${pageSuffix} | ${SITE.title}`}
   description={tagDescription}
+  noindex={!isIndexedTag(totalPosts)}
   jsonLd={jsonLd}
 >
   <Header />
