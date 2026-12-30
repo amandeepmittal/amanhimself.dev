@@ -143,8 +143,39 @@ const fetchAsset = async (
   );
 };
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+let lastModifiedByPage: Map<string, string> | undefined;
+
+const loadLastModifiedByPage = async (env: Env) => {
+  if (lastModifiedByPage) return lastModifiedByPage;
+  const sitemap = await env.ASSETS.fetch(`${ORIGIN}/sitemap.xml`);
+  if (!sitemap.ok) return new Map<string, string>();
+  const entries = (await sitemap.text()).matchAll(
+    /<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g
+  );
+  lastModifiedByPage = new Map(
+    Array.from(entries, ([, url, date]) => [
+      new URL(url).pathname,
+      new Date(date).toUTCString()
+    ])
+  );
+  return lastModifiedByPage;
+};
+
+const withLastModified = async (
+  env: Env,
+  path: string,
+  response: Response
+) => {
+  if (!response.ok) return response;
+  const pagePath = path.endsWith('.md') ? pagePathOf(path) : path;
+  const lastModified = (await loadLastModifiedByPage(env)).get(pagePath);
+  if (!lastModified) return response;
+  const dated = new Response(response.body, response);
+  dated.headers.set('Last-Modified', lastModified);
+  return dated;
+};
+
+const respond = async (request: Request, env: Env): Promise<Response> => {
     const url = new URL(request.url);
     const isRead = request.method === 'GET' || request.method === 'HEAD';
     const isMarkdownFile = url.pathname.endsWith('.md');
@@ -224,5 +255,11 @@ export default {
         'This page is available as text/html or text/markdown.\n'
       )
     );
+};
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const response = await respond(request, env);
+    return withLastModified(env, new URL(request.url).pathname, response);
   }
 };
