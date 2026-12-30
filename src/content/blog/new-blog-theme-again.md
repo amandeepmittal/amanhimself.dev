@@ -24,10 +24,10 @@ When using Claude Design, make sure to keep an eye on its usage limit. It burns 
 
 Here's one example where I let it run _wild_ and it ended-up turning my blog into a complete magazine:
 
-<img src="/images/new-blog-theme-again/02.png" alt="Claude Design magazine theme" class="sm:w-2/3 mx-auto"/>
+<img src="/images/new-blog-theme-again/02.png" alt="Claude Design magazine theme" class="mx-auto"/>
 
 And then, into a newspaper:
 
-<img src="/images/new-blog-theme-again/03.png" alt="Claude Design newspaper theme" class="sm:w-2/3 mx-auto"/>
+<img src="/images/new-blog-theme-again/03.png" alt="Claude Design newspaper theme" class="mx-auto"/>
 
 Updating your blog's theme might sound trivial with tools like Claude Design to come up with something to your liking and Claude Code to implement it your codebase. What important now is where you draw the line.

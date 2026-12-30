@@ -17,7 +17,7 @@ At the end of each daily note, I include a section for "Notes created today". In
 
 Here's an example of today's notes listed in the daily note:
 
-<img src="/images/obsidian/daily-3.png" alt="Graph view in Obsidian" class="sm:w-2/3 mx-auto"/>
+<img src="/images/obsidian/daily-3.png" alt="Graph view in Obsidian" class="mx-auto"/>
 
 The Dataview plugin runs the data query inside the callout.
 

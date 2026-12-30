@@ -9,6 +9,9 @@ const FEED_ITEMS = 30;
 const absoluteUrls = (html: string) =>
   html.replace(/(href|src)="\/(?!\/)/g, `$1="${SITE.website}`);
 
+const withoutImageHeights = (html: string) =>
+  html.replace(/(<img\b[^>]*?) height="\d+"/g, '$1');
+
 export async function GET() {
   const posts = await getCollection('blog');
   const items = getSortedPosts(posts)
@@ -26,7 +29,7 @@ export async function GET() {
         description: postDescription(post) || SITE.desc,
         pubDate: new Date(data.pubDatetime),
         categories: data.tags ?? [],
-        content: absoluteUrls(post.rendered?.html ?? ''),
+        content: withoutImageHeights(absoluteUrls(post.rendered?.html ?? '')),
         customData: updated
           ? `<atom:updated>${updated.toISOString()}</atom:updated>`
           : undefined
