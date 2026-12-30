@@ -41,6 +41,6 @@ With the switch back to using iOS, the apps I use have changed a bit on my phone
 - 👾 **Terminal Emulator:** [Rex](https://www.superlogical.com/rex)
 - 🌌 **(Annotated) Screenshots and quick videos:** [CleanShot X](https://cleanshot.com/)
 - 🌤️ **Weather:** Weather app on iOS
-- ✍️ **Blogging:** Built with [Astro](https://astro.build/) and hosted on [Netlify](https://www.netlify.com/)
+- ✍️ **Blogging:** Built with [Astro](https://astro.build/) and hosted on [Cloudflare](https://www.cloudflare.com/)
 
 This covers the list of apps that I interact and use almost daily either for work or for personal use.
