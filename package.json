@@ -6,13 +6,14 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && jampack ./dist --cache_folder node_modules/.astro/jampack",
+    "build": "astro build && jampack ./dist --cache_folder node_modules/.astro/jampack && pnpm run seo:check",
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
     "format:check": "prettier --check . --plugin=prettier-plugin-astro",
     "format": "prettier --write . --plugin=prettier-plugin-astro",
     "lint": "eslint .",
+    "seo:check": "node scripts/seo-check.mjs",
     "stats": "node scripts/fetch-blog-stats.mjs"
   },
   "dependencies": {
