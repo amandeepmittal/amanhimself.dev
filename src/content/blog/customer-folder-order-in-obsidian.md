@@ -35,7 +35,7 @@ archive
 
 And the current structure of my vault looks like this:
 
-<img src="/images/obsidian/folder-sort-1.png" alt="Obsidian file explorer showing folders sorted alphabetically" class="w-2/3 sm:w-1/3 mx-auto"/>
+<img src="/images/obsidian/folder-sort-1.png" alt="Obsidian file explorer showing folders sorted alphabetically" class="mx-auto"/>
 
 The fix is to use the [Custom File Explorer sorting plugin](https://github.com/SebastianMC/obsidian-custom-sort), which has around 184k downloads, so it seems like a popular plugin. However, I came across it for the first time only recently, probably because I accepted a long time ago that there was no way to custom sort folders in Obsidian. In previous versions of my vault, I relied on emojis.
 

@@ -2,9 +2,12 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
+import rehypeRaw from 'rehype-raw';
 import { SITE } from './src/config';
+import remoteImageSizes from './src/data/remoteImageSizes.json';
 import pageMarkdown from './src/integrations/pageMarkdown';
 import { remarkReadingTime } from './src/utils/remark-reading-time';
+import { rehypeImageSizes } from './src/utils/rehype-image-sizes';
 import { codeBlockChrome } from './src/utils/code-block';
 
 // https://astro.build/config
@@ -19,7 +22,8 @@ export default defineConfig({
   integrations: [react(), pageMarkdown()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkReadingTime]
+      remarkPlugins: [remarkReadingTime],
+      rehypePlugins: [rehypeRaw, [rehypeImageSizes, remoteImageSizes]]
     }),
     shikiConfig: {
       themes: {
